@@ -174,5 +174,5 @@ loadGames().then($('stage') ? showPlayer : showHome).catch((err) => {
   $('message').hidden = false;
   $('message').textContent = location.protocol === 'file:'
     ? 'Oyun listesi, dosyaya çift tıklayınca açılmaz. Siteyi internet adresinden aç.'
-    : 'Oyun listesi yüklenemedi. Sayfayı yenile; düzelmezse games.json dosyasında eksik virgül ya da tırnak olabilir.';
+    : 'Oyun listesi yüklenemedi. Sayfayı yenile ya da biraz sonra tekrar dene.';
 });

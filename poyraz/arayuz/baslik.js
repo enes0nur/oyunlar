@@ -11,7 +11,7 @@ const OTOMAT = '<svg viewBox="0 0 124 124" fill="none" stroke="#181A22" stroke-w
 export function baslikKur(O) {
   // ---- Başlangıç
   function ana() {
-    const s = sonYuva(), varm = s != null, k = varm ? kayitOku(s) : null; const l = [['Devam et', () => O.yukle(s, kayitOku(s)), !varm], ['Yeni sefer', yeni], ['Kayıt yükle', () => kayitlar('yukle'), !varm], ['Seçenekler', ayarlar], ['Yenilikler', yenilikler], ['Emeği geçenler', emek]];
+    const s = sonYuva(), varm = s != null, k = varm ? kayitOku(s) : null; const l = [['Devam et', () => O.yukle(s, kayitOku(s)), !varm], ['Yeni sefer', yeni], ['Kayıt yükle', () => kayitlar('yukle'), !varm], ['Seçenekler', ayarlar], ['Yenilikler', yenilikler], ['Emeği geçenler', emek], ...(self === top ? [['Tüm oyunlar', () => { location.href = '../'; }]] : [])];
     const y = ac({ ad: 'ana', ortu: false, durdur: false, kapanir: false, sinif: 'ek-ana' }, () => [html('ek-logo', LOGO), el('nav', { class: 'poyraz-wood-list', 'aria-label': 'Başlangıç menüsü' }, l.map(([ad, f, engel], i) => el('button', { type: 'button', class: 'poyraz-wood-plank', disabled: engel, 'data-ilk': i === (varm ? 0 : 1), onclick: f }, ad))), el('div', { class: 'ek-otomat' }, el('div', { class: 'poyraz-dialogue poyraz-dialogue--bubble' }, varm ? `Kasada ${sikke(k.eko.kasa)} var kaptan. ${k.eko.liman} limanı seni bekliyor.` : 'Poyraz sert esiyor kaptan. Kandil’de ilk yükün seni bekliyor.'), html('', OTOMAT)), el('small', { class: 'ek-surum' }, `Sürüm ${YENILIK[0][0]}`)]); return y;
   }
   const yeni = () => { const b = YUVA.find(i => !kayitOku(i)); if (b) return secim(b); kayitlar('yeni'); };

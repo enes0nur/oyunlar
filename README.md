@@ -1,6 +1,6 @@
 # Oyunlar
 
-Tarayıcıda oynanan oyunların sitesi: https://enes0nur.github.io/oyunlar/
+Tarayıcıda oynanan oyunların sitesi: https://mceson.com/
 
 ## Yeni oyun eklemek
 
@@ -21,6 +21,8 @@ Tarayıcıda oynanan oyunların sitesi: https://enes0nur.github.io/oyunlar/
   "controls": [["Fare", "parçayı sürükle"]]
 }
 ```
+
+4. `sitemap.xml` dosyasına oyunun adresini ekle (Google için).
 
 - Oyunlar sitede dosyadaki sırayla görünür.
 - `devices` içinde `"telefon"` yoksa telefondan girenlere uyarı çıkar.
