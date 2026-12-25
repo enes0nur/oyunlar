@@ -39,5 +39,24 @@
       ["Esc", "duraklat"],
       ["2. oyuncu", "oklar koş, Enter zıpla, L şut, K kafa, J göğüs, sağ Shift süper"]
     ]
+  },
+  {
+    "id": "kok",
+    "title": "KÖK",
+    "description": "3D aksiyon. Çalınan ateşi geri almak için yeraltından tırman, düştükçe güçlen.",
+    "url": "kok/",
+    "cover": "img/kok.jpg",
+    "category": "Aksiyon",
+    "devices": ["bilgisayar", "telefon"],
+    "players": [1],
+    "controls": [
+      ["W A S D / oklar", "yürü"],
+      ["Sol tuş / J", "asayla vur"],
+      ["Sağ tuş / K", "davul: çevrendekileri savur"],
+      ["Boşluk", "atıl (bu sırada hasar almazsın)"],
+      ["E", "konuş, kullan"],
+      ["M", "sesi aç / kapat"],
+      ["Esc / P", "duraklat"]
+    ]
   }
 ]
