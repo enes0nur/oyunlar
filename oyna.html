@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyna</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a href="./">Tüm oyunlar</a>
+  <h1 id="title"></h1>
+</header>
+<main>
+  <div id="player" hidden>
+    <div id="stage" class="stage"></div>
+    <div class="actions">
+      <button id="full" class="btn" type="button">Tam ekran</button>
+      <a id="open" class="btn quiet">Ayrı sayfada aç</a>
+    </div>
+  </div>
+  <div class="wrap below">
+    <p id="message" class="message" role="status" hidden></p>
+    <dl id="controls" class="controls" aria-label="Tuşlar"></dl>
+    <section id="others" hidden>
+      <h2 class="sub">Diğer oyunlar</h2>
+      <div id="others-list" class="minis"></div>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

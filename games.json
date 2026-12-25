@@ -1,0 +1,43 @@
+[
+  {
+    "id": "tek-nefes",
+    "title": "Tek Nefes",
+    "description": "Piksel keskin nişancı oyunu. Nefesini tut, rüzgârı hesapla, tek atışta vur.",
+    "url": "tek-nefes/",
+    "cover": "img/tek-nefes.jpg",
+    "category": "Aksiyon",
+    "devices": ["bilgisayar"],
+    "players": [1],
+    "controls": [
+      ["Fare", "nişan al"],
+      ["Sağ tuş", "dürbün"],
+      ["Tekerlek", "yakınlaştır"],
+      ["Shift", "nefes tut (dürbünde)"],
+      ["Sol tuş", "ateş et"],
+      ["Boşluk", "sipere gir"],
+      ["R", "doldur"],
+      ["Esc", "duraklat"]
+    ]
+  },
+  {
+    "id": "kafa-topu",
+    "title": "3D Kafa Topu Pro",
+    "description": "3D futbol maçları. Kariyerde yüksel ya da aynı klavyede iki kişi kapış.",
+    "url": "kafa-topu/",
+    "cover": "img/kafa-topu.jpg",
+    "category": "Spor",
+    "devices": ["bilgisayar", "telefon"],
+    "players": [1, 2],
+    "controls": [
+      ["W A S D", "koş"],
+      ["Boşluk", "zıpla"],
+      ["E", "şut (basılı tut: sert)"],
+      ["Q", "kafa"],
+      ["F", "göğüs"],
+      ["R", "süper şut"],
+      ["C", "kamera"],
+      ["Esc", "duraklat"],
+      ["2. oyuncu", "oklar koş, Enter zıpla, L şut, K kafa, J göğüs, sağ Shift süper"]
+    ]
+  }
+]
