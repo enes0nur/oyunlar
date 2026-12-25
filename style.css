@@ -70,6 +70,20 @@ h1, h2 { font-family: 'Pixelify Sans', sans-serif; font-weight: 700; line-height
 .controls dt { flex: none; font-weight: 700; }
 .controls dd { color: var(--ink-soft); }
 
+/* Yazılar */
+.about { margin-top: 56px; }
+.about > h2 { margin-bottom: 24px; font-size: 2rem; }
+.about-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 40px 48px; }
+.about h3 { font: 700 1.6rem/1.1 'Pixelify Sans', sans-serif; }
+.about h4 { margin-top: 16px; font-size: 1.05rem; }
+.about p, .text p { margin-top: 10px; max-width: 65ch; }
+.about ul, .text ul { margin-top: 8px; padding-left: 1.2em; list-style: square; max-width: 65ch; }
+.about li, .text li { margin-top: 6px; }
+.text { padding-top: 28px; }
+.text h1 { font-size: clamp(2.4rem, 7vw, 4rem); }
+.text h2 { margin-top: 32px; font-size: 1.5rem; }
+.foot { margin-top: 48px; }
+
 @media (max-width: 520px) {
   .bar { gap: 16px; }
   .card-body { padding: 18px 20px 24px; }
