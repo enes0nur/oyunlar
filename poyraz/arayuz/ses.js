@@ -1,0 +1,16 @@
+// Sesler tarayıcıda üretilir; ses dosyası yoktur. Tarayıcı ilk dokunuştan önce ses çıkarmaya izin vermez.
+import { ayar } from './kayit.js';
+let c = null, ana, efekt, ortam, motor = null, ruzgar = null;
+function kur() {
+  if (c) return; const A = window.AudioContext ?? window.webkitAudioContext; if (!A) return; try { c = new A(); } catch { return; } ana = c.createGain(); efekt = c.createGain(); ortam = c.createGain(); efekt.connect(ana); ortam.connect(ana); ana.connect(c.destination);
+  const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), v = b.getChannelData(0); for (let i = 0; i < v.length; i++) v[i] = Math.random() * 2 - 1;
+  const dongu = (tur, f, q) => { const s = c.createBufferSource(), k = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; s.loop = true; k.type = tur; k.frequency.value = f; k.Q.value = q; g.gain.value = 0; s.connect(k).connect(g).connect(ortam); s.start(); return { k, g }; }; kur.b = b; ruzgar = dongu('bandpass', 420, .7); motor = dongu('lowpass', 110, 4); sesAyar();
+}
+addEventListener('pointerdown', () => { kur(); if (c?.state === 'suspended') c.resume().catch(() => {}); }, true); addEventListener('keydown', () => { kur(); if (c?.state === 'suspended') c.resume().catch(() => {}); }, true);
+export const sesAyar = () => { if (!c) return; ana.gain.value = ayar.ses; efekt.gain.value = ayar.efekt; ortam.gain.value = ayar.ortam; };
+const nota = (f, t, sn, g = .12, tur = 'triangle') => { const o = c.createOscillator(), k = c.createGain(), z = c.currentTime + t; o.type = tur; o.frequency.value = f; k.gain.setValueAtTime(0, z); k.gain.linearRampToValueAtTime(g, z + .012); k.gain.exponentialRampToValueAtTime(.001, z + sn); o.connect(k).connect(efekt); o.start(z); o.stop(z + sn); };
+const gurultu = (f, sn, g) => { const s = c.createBufferSource(), k = c.createBiquadFilter(), v = c.createGain(), z = c.currentTime; s.buffer = kur.b; k.type = 'lowpass'; k.frequency.setValueAtTime(f, z); k.frequency.exponentialRampToValueAtTime(60, z + sn); v.gain.setValueAtTime(g, z); v.gain.exponentialRampToValueAtTime(.001, z + sn); s.connect(k).connect(v).connect(efekt); s.start(z); s.stop(z + sn); };
+const S = { tik: () => nota(620, 0, .07, .06), sekme: () => { nota(520, 0, .08, .06); nota(780, .04, .09, .05); }, para: () => { nota(1180, 0, .12, .07); nota(1570, .06, .22, .07); }, esya: () => { nota(660, 0, .1, .07); nota(990, .07, .16, .06); }, seviye: () => [523, 659, 784, 1047].forEach((f, i) => nota(f, i * .1, .35, .09)), olmaz: () => nota(170, 0, .16, .08, 'square'), top: () => gurultu(900, .7, .8), isabet: () => gurultu(2200, .3, .35), hasar: () => { gurultu(500, .5, .6); nota(90, 0, .3, .2, 'sawtooth'); }, kagit: () => gurultu(3800, .16, .1), foto: () => { gurultu(6000, .06, .3); }, can: () => { nota(880, 0, 1.1, .1, 'sine'); nota(1320, 0, .8, .05, 'sine'); } };
+export const cal = ad => { if (c?.state === 'running') S[ad]?.(); };
+/** Her karede: hız (m/s) ve kazan gücü (0..1) */
+export const ortamSes = (hiz, guc) => { if (!c) return; const z = c.currentTime; ruzgar.g.gain.setTargetAtTime(Math.min(.22, .03 + hiz * .006), z, .4); motor.g.gain.setTargetAtTime(Math.abs(guc) * .5, z, .5); motor.k.frequency.setTargetAtTime(80 + Math.abs(guc) * 70, z, .5); };

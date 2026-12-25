@@ -58,5 +58,30 @@
       ["M", "sesi aç / kapat"],
       ["Esc / P", "duraklat"]
     ]
+  },
+  {
+    "id": "poyraz",
+    "title": "Poyraz",
+    "description": "3D zeplin oyunu. Tayfandan birini seç, yük ve yolcu taşı, korsanlarla savaş.",
+    "url": "poyraz/",
+    "cover": "img/poyraz.jpg",
+    "category": "Macera",
+    "devices": ["bilgisayar", "telefon"],
+    "players": [1],
+    "controls": [
+      ["W A S D / oklar", "yürü, dümende gemiyi yönet"],
+      ["Fare", "etrafa bak"],
+      ["Shift", "koş, dümende alçal"],
+      ["Boşluk", "dümende yüksel"],
+      ["E", "işin başına geç, bırak"],
+      ["G", "konuş"],
+      ["P", "liman: iş al, yük al, yola çık"],
+      ["F", "iskeleye yanaş"],
+      ["C", "gemiye dışarıdan bak"],
+      ["T", "zamanı hızlandır"],
+      ["Tab", "menü"],
+      ["M", "harita"],
+      ["Esc", "duraklat"]
+    ]
   }
 ]
