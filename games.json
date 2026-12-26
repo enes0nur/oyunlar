@@ -51,8 +51,9 @@
     "players": [1],
     "controls": [
       ["W A S D / oklar", "yürü"],
-      ["Sol tuş / J", "asayla vur"],
+      ["Sol tuş / J", "silahla vur"],
       ["Sağ tuş / K", "davul: çevrendekileri savur"],
+      ["Q / orta tuş", "öz vuruşu (öz dolunca)"],
       ["Boşluk", "atıl (bu sırada hasar almazsın)"],
       ["E", "konuş, kullan"],
       ["M", "sesi aç / kapat"],
