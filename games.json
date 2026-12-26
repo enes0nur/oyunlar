@@ -2,19 +2,22 @@
   {
     "id": "tek-nefes",
     "title": "Tek Nefes",
-    "description": "Piksel keskin nişancı oyunu. Nefesini tut, rüzgârı hesapla, tek atışta vur.",
+    "description": "Piksel keskin nişancı oyunu. Görevlerde tek atışta vur, arenada bot dalgalarına dayan, mağazadan yeni silahlar al.",
     "url": "tek-nefes/",
     "cover": "img/tek-nefes.jpg",
     "category": "Aksiyon",
-    "devices": ["bilgisayar"],
+    "devices": ["bilgisayar", "telefon"],
     "players": [1],
     "controls": [
+      ["W A S D", "yürü"],
       ["Fare", "nişan al"],
+      ["Sol tuş", "ateş et"],
       ["Sağ tuş", "dürbün"],
       ["Tekerlek", "yakınlaştır"],
-      ["Shift", "nefes tut (dürbünde)"],
-      ["Sol tuş", "ateş et"],
-      ["Boşluk", "sipere gir"],
+      ["Shift", "dürbünde nefes tut, değilse koş"],
+      ["Boşluk", "görevde sipere gir, arenada zıpla"],
+      ["C", "çömel"],
+      ["1, 2 / Q", "silah değiştir (arena, poligon)"],
       ["R", "doldur"],
       ["Esc", "duraklat"]
     ]
