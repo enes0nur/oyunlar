@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poyraz Oyna: 3D Zeplin ve Ticaret Oyunu | mceson</title>
+<meta name="description" content="Poyraz’ı tarayıcıda ücretsiz oyna. Bir zeplinin tayfasına katıl, limanlar arasında yük ve yolcu taşı, korsanlarla savaş. 3D macera oyunu, indirme yok.">
+<meta property="og:title" content="Poyraz: 3D zeplin oyunu">
+<meta property="og:description" content="Poyraz’ı tarayıcıda ücretsiz oyna. Bir zeplinin tayfasına katıl, limanlar arasında yük ve yolcu taşı, korsanlarla savaş. 3D macera oyunu, indirme yok.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="mceson">
+<meta property="og:url" content="https://mceson.com/poyraz-oyna.html">
+<meta property="og:image" content="https://mceson.com/img/poyraz.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mceson.com/poyraz-oyna.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="simge-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tarayıcı oyunları", "item": "https://mceson.com/"}, {"@type": "ListItem", "position": 2, "name": "Poyraz"}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-game="poyraz">
+<header class="bar">
+  <a href="./">Tüm oyunlar</a>
+  <h1 id="title">Poyraz</h1>
+</header>
+<main>
+  <div id="player">
+    <div id="stage" class="stage">
+      <div class="poster">
+        <img src="img/poyraz.jpg" alt="Poyraz oyunundan bir sahne" width="1280" height="720" fetchpriority="high">
+        <a id="start" class="btn" href="poyraz/">Oyna</a>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="full" class="btn" type="button" hidden>Tam ekran</button>
+      <a id="open" class="btn quiet" href="poyraz/">Ayrı sayfada aç</a>
+    </div>
+  </div>
+  <div class="wrap below">
+    <p id="message" class="message" role="status" hidden></p>
+    <article class="text game-text">
+<h2>Poyraz nasıl bir oyun?</h2>
+<ul class="facts"><li>3D zeplin oyunu</li><li>1 kişilik</li><li>Bilgisayar ve telefon</li><li>Ücretsiz, indirmeden</li></ul>
+<p>Poyraz, bilgisayarda ve telefonda oynanan bir 3D zeplin oyunudur. Dört tayfadan birini seçersin: dümende Sera, kazanda Demirhan, onarımda Talia, topun başında Orhan. Kalan üçünü bilgisayar yönetir.</p>
+<p>Kandil, Yaylabaşı ve Demirocak limanları arasında yük ve yolcu taşırsın. Seviye atladıkça Uçuş, Savaş ve Ticaret dallarında yetenek açarsın.</p>
+<h2>Nasıl oynanır?</h2>
+<ul>
+  <li>P ile liman ekranını aç, ilan tahtasından iş al ve yola çık.</li>
+  <li>Dümende W ve S hızı, A ve D yönü değiştirir. Boşluk yükseltir, Shift alçaltır, C gemiyi dışarıdan gösterir.</li>
+  <li>Hızlandıkça kömür çok daha çabuk biter. Acelen yoksa yavaş uç.</li>
+  <li>Kırık Geçit kısa yoldur ama korsan çıkar. Balon delinirse gemi alçalır; yama kullan ya da Talia’nın onarmasını bekle.</li>
+  <li>Limana 700 metre kala F ile yanaş.</li>
+</ul>
+<h2>Ticaret</h2>
+<p>Kasanda 900 sikkeyle Kandil’den başlarsın. İlan tahtasındaki işleri alabilir ya da kendi hesabına tahıl, yün, cevher ve makine parçası alıp satabilirsin. Fiyatlar limandaki stoğa göre değişir. Yaylabaşı tahıl ve yün, Demirocak cevher ve makine parçası üretir; bunlar üretildikleri yerde ucuzdur.</p>
+<p>Gemi en çok 40 sandık ve 12 yolcu taşır.</p>
+<h2>Yetenekler</h2>
+<ul>
+<li><b>Uçuş:</b> kömür tüketimini azaltır, kazanı serin tutar.</li>
+<li><b>Savaş:</b> topu daha çabuk doldurur, balondan kaçan gazı azaltır, korsan ödülünü artırır.</li>
+<li><b>Ticaret:</b> iş ücretlerini artırır, kömürü ucuzlatır.</li>
+</ul>
+<h2>Korsanlar</h2>
+<p>Demirocak’a giden Kırık Geçit’i korsanlar tutar. Topla karşılık verebilirsin. Bu yolda ilerleyen bir görev de var: üç korsan gemisi düşürürsen sikke, deneyim ve balon yaması kazanırsın.</p>
+    </article>
+    <h2 class="sub">Tuşlar</h2>
+    <dl id="controls" class="controls">
+      <div><dt>W A S D / oklar</dt><dd>yürü, dümende gemiyi yönet</dd></div>
+      <div><dt>Fare</dt><dd>etrafa bak</dd></div>
+      <div><dt>Shift</dt><dd>koş, dümende alçal</dd></div>
+      <div><dt>Boşluk</dt><dd>dümende yüksel</dd></div>
+      <div><dt>E</dt><dd>işin başına geç, bırak</dd></div>
+      <div><dt>G</dt><dd>konuş</dd></div>
+      <div><dt>P</dt><dd>liman: iş al, yük al, yola çık</dd></div>
+      <div><dt>F</dt><dd>iskeleye yanaş</dd></div>
+      <div><dt>C</dt><dd>gemiye dışarıdan bak</dd></div>
+      <div><dt>T</dt><dd>zamanı hızlandır</dd></div>
+      <div><dt>Tab</dt><dd>menü</dd></div>
+      <div><dt>M</dt><dd>harita</dd></div>
+      <div><dt>Esc</dt><dd>duraklat</dd></div>
+    </dl>
+    <section id="others">
+      <h2 class="sub">Diğer oyunlar</h2>
+      <div id="others-list" class="minis">
+        <a class="mini" href="tek-nefes-oyna.html"><img src="img/tek-nefes.jpg" alt="" width="96" height="54" loading="lazy"><span>Tek Nefes</span></a>
+        <a class="mini" href="kafa-topu-oyna.html"><img src="img/kafa-topu.jpg" alt="" width="96" height="54" loading="lazy"><span>3D Kafa Topu Pro</span></a>
+        <a class="mini" href="kok-oyna.html"><img src="img/kok.jpg" alt="" width="96" height="54" loading="lazy"><span>KÖK</span></a>
+      </div>
+    </section>
+    <footer class="foot"><a href="gizlilik.html">Gizlilik</a></footer>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

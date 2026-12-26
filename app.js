@@ -37,10 +37,13 @@ const playersText = (game) => game.players.join('-') + ' kişilik';
 const deviceText = (game) => !worksOnPhone(game) ? 'Yalnızca bilgisayar'
   : game.devices.includes('bilgisayar') ? 'Bilgisayar ve telefon' : 'Yalnızca telefon';
 
+// Tanıtım sayfası olan oyun orada, olmayan ortak oynatıcıda açılır. #oyna oyunu hemen başlatır.
+const playPage = (game) => game.page ? game.page + '#oyna' : 'oyna.html?id=' + encodeURIComponent(game.id);
+
 // Telefonda ekran küçük: oyun çerçevesiz, doğrudan açılır.
 function playLink(game, props) {
   const direct = onPhone && worksOnPhone(game);
-  const link = el('a', { href: direct ? game.url : 'oyna.html?id=' + encodeURIComponent(game.id), ...props });
+  const link = el('a', { href: direct ? game.url : playPage(game), ...props });
   if (direct) link.addEventListener('click', () => rememberGame(game.id));
   return link;
 }
@@ -118,12 +121,14 @@ function keepWheelInside(frame) {
 }
 
 function showPlayer(games) {
-  const game = games.find((g) => g.id === new URLSearchParams(location.search).get('id'));
+  const own = document.body.dataset.game;
+  const game = games.find((g) => g.id === (own || new URLSearchParams(location.search).get('id')));
+  if (!own && game?.page) return location.replace(playPage(game));
   if (!game) {
     $('message').hidden = false;
     $('message').textContent = 'Bu oyun bulunamadı. Aşağıdan başka bir oyun seçebilirsin.';
   } else {
-    document.title = game.title + ' oyna';
+    if (!own) document.title = game.title + ' oyna';
     $('title').textContent = game.title;
     $('player').hidden = false;
     $('open').href = game.url;
@@ -137,6 +142,8 @@ function showPlayer(games) {
       frame.src = game.url;
       stage.replaceChildren(frame);
       rememberGame(game.id);
+      // iPhone tam ekranı desteklemez; orada "Ayrı sayfada aç" kalır.
+      $('full').hidden = !document.fullscreenEnabled;
     };
 
     if (onPhone && !worksOnPhone(game)) {
@@ -144,9 +151,15 @@ function showPlayer(games) {
       anyway.addEventListener('click', start);
       stage.append(el('div', { className: 'notice' },
         el('p', { textContent: 'Bu oyun fare ve klavye ister. Telefonda açılır ama oynanamaz.' }), anyway));
+    } else if (own && location.hash !== '#oyna') {
+      // Telefonda bağlantı oyunu doğrudan açar.
+      $('start').addEventListener('click', (e) => {
+        if (onPhone) return rememberGame(game.id);
+        e.preventDefault();
+        start();
+      });
     } else start();
 
-    // iPhone tam ekranı desteklemez; orada "Ayrı sayfada aç" kalır.
     if (document.fullscreenEnabled) {
       $('full').addEventListener('click', async () => {
         try {
@@ -158,7 +171,7 @@ function showPlayer(games) {
         }
         stage.querySelector('iframe')?.focus();
       });
-    } else $('full').hidden = true;
+    }
   }
 
   const others = games.filter((g) => g !== game);

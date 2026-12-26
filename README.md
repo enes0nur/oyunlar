@@ -22,7 +22,8 @@ Tarayıcıda oynanan oyunların sitesi: https://mceson.com/
 }
 ```
 
-4. Google için: `sitemap.xml` dosyasına oyunun adresini, `index.html` içindeki kart listesine de oyunun kartını ekle.
+4. Google için oyuna bir tanıtım sayfası yap: `tek-nefes-oyna.html` dosyasını `yeni-oyun-oyna.html` adıyla kopyala, yazıları değiştir. `games.json` kaydına `"page": "yeni-oyun-oyna.html"` ekle.
+5. Bu sayfanın adresini `sitemap.xml` dosyasına, kartını da `index.html` içindeki kart listesine ekle. Oyunun kendi `index.html` dosyasında `canonical` bu sayfayı göstersin.
 
 - Oyunlar sitede dosyadaki sırayla görünür.
 - `devices` içinde `"telefon"` yoksa telefondan girenlere uyarı çıkar.
