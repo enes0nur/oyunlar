@@ -54,7 +54,7 @@ function smallLink(game) {
 function card(game) {
   const link = playLink(game, { className: 'card' });
   link.append(
-    el('img', { src: game.cover, alt: '', width: 1280, height: 720 }),
+    el('img', { src: game.cover, alt: game.title + ' oyunundan bir sahne', width: 1280, height: 720 }),
     el('div', { className: 'card-body' },
       el('h2', { textContent: game.title }),
       el('p', { textContent: game.description }),

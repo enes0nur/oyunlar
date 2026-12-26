@@ -22,7 +22,7 @@ Tarayıcıda oynanan oyunların sitesi: https://mceson.com/
 }
 ```
 
-4. `sitemap.xml` dosyasına oyunun adresini ekle (Google için).
+4. Google için: `sitemap.xml` dosyasına oyunun adresini, `index.html` içindeki kart listesine de oyunun kartını ekle.
 
 - Oyunlar sitede dosyadaki sırayla görünür.
 - `devices` içinde `"telefon"` yoksa telefondan girenlere uyarı çıkar.

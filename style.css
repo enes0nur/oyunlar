@@ -70,7 +70,10 @@ h1, h2 { font-family: 'Pixelify Sans', sans-serif; font-weight: 700; line-height
 .controls dt { flex: none; font-weight: 700; }
 .controls dd { color: var(--ink-soft); }
 
+.top .brand { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; font: 700 1.6rem/1 'Pixelify Sans', sans-serif; }
+
 /* Yazılar */
+.about .lead { margin: 0 0 32px; font-size: 1.15rem; }
 .about { margin-top: 56px; }
 .about > h2 { margin-bottom: 24px; font-size: 2rem; }
 .about-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 40px 48px; }
