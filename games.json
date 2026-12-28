@@ -91,5 +91,23 @@
       ["M", "harita"],
       ["Esc", "duraklat"]
     ]
+  },
+  {
+    "id": "bereket",
+    "title": "Bereket",
+    "description": "3D çiftlik oyunu. Toprağı çapala, ek, sula, gelen müşterilere sat ve kazandıkça çiftliğini hızlandır.",
+    "url": "bereket/",
+    "page": "bereket-oyna.html",
+    "cover": "img/bereket.jpg",
+    "category": "Çiftlik",
+    "devices": ["bilgisayar", "telefon"],
+    "players": [1],
+    "controls": [
+      ["W A S D / oklar", "yürü"],
+      ["Boşluk / E", "çalış: çapala, ek, sula, topla (basılı tut)"],
+      ["1-5 / tekerlek", "tohum seç"],
+      ["M", "sesi aç / kapat"],
+      ["Esc", "duraklat"]
+    ]
   }
 ]
