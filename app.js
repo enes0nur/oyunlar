@@ -1,8 +1,5 @@
+// Tanıtım sayfalarının oynatıcısı. Ana sayfanın kodu index.html içindedir.
 'use strict';
-
-// Arama ve filtreler bu kadar oyundan sonra kendiliğinden görünür.
-const FILTERS_FROM = 6;
-const RECENT_KEY = 'oyunlar-son-oynananlar';
 
 const $ = (id) => document.getElementById(id);
 const onPhone = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -19,89 +16,20 @@ async function loadGames() {
   return res.json();
 }
 
-function readRecent() {
-  try {
-    const list = JSON.parse(localStorage.getItem(RECENT_KEY));
-    return Array.isArray(list) ? list : [];
-  } catch { return []; }
-}
-
-function rememberGame(id) {
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...readRecent().filter((x) => x !== id)].slice(0, 4)));
-  } catch { /* kayıt kapalıysa liste boş kalır */ }
-}
-
 const worksOnPhone = (game) => game.devices.includes('telefon');
-const playersText = (game) => game.players.join('-') + ' kişilik';
-const deviceText = (game) => !worksOnPhone(game) ? 'Yalnızca bilgisayar'
-  : game.devices.includes('bilgisayar') ? 'Bilgisayar ve telefon' : 'Yalnızca telefon';
-
 // Tanıtım sayfası olan oyun orada, olmayan ortak oynatıcıda açılır. #oyna oyunu hemen başlatır.
 const playPage = (game) => game.page ? game.page + '#oyna' : 'oyna.html?id=' + encodeURIComponent(game.id);
 
 // Telefonda ekran küçük: oyun çerçevesiz, doğrudan açılır.
 function playLink(game, props) {
   const direct = onPhone && worksOnPhone(game);
-  const link = el('a', { href: direct ? game.url : playPage(game), ...props });
-  if (direct) link.addEventListener('click', () => rememberGame(game.id));
-  return link;
+  return el('a', { href: direct ? game.url : playPage(game), ...props });
 }
 
 function smallLink(game) {
   const link = playLink(game, { className: 'mini' });
   link.append(el('img', { src: game.cover, alt: '', width: 96, height: 54 }), el('span', { textContent: game.title }));
   return link;
-}
-
-function card(game) {
-  const link = playLink(game, { className: 'card' });
-  link.append(
-    el('img', { src: game.cover, alt: game.title + ' oyunundan bir sahne', width: 1280, height: 720 }),
-    el('div', { className: 'card-body' },
-      el('h2', { textContent: game.title }),
-      el('p', { textContent: game.description }),
-      el('ul', { className: 'tags' },
-        ...[game.category, playersText(game), deviceText(game)].map((t) => el('li', { textContent: t }))),
-      el('span', { className: 'btn', textContent: 'Oyna' })));
-  return el('li', {}, link);
-}
-
-/* ---------- Ana sayfa ---------- */
-function showHome(games) {
-  const played = readRecent().map((id) => games.find((g) => g.id === id)).filter(Boolean);
-  $('recent').hidden = !played.length;
-  $('recent-list').replaceChildren(...played.map(smallLink));
-
-  const filters = [
-    ['Tümü', () => true],
-    ...[...new Set(games.map((g) => g.category))].map((c) => [c, (g) => g.category === c]),
-    ['2 kişilik', (g) => g.players.includes(2)],
-    ['Telefonda oynanan', worksOnPhone],
-  ];
-  let active = filters[0];
-
-  function draw() {
-    const q = $('search').value.trim().toLocaleLowerCase('tr');
-    const found = games.filter((g) => active[1](g) && (g.title + ' ' + g.description).toLocaleLowerCase('tr').includes(q));
-    $('games').replaceChildren(...found.map(card));
-    $('message').hidden = found.length > 0;
-    $('message').textContent = 'Bu aramaya uyan oyun yok. Başka bir kelime dene ya da "Tümü" seçeneğine dön.';
-  }
-
-  $('filters').hidden = games.length < FILTERS_FROM;
-  $('search').addEventListener('input', draw);
-  $('chips').replaceChildren(...filters.map((f) => {
-    const chip = el('button', { type: 'button', className: 'chip', textContent: f[0] });
-    chip.setAttribute('aria-pressed', f === active);
-    chip.addEventListener('click', () => {
-      active = f;
-      for (const c of $('chips').children) c.setAttribute('aria-pressed', c === chip);
-      draw();
-    });
-    return chip;
-  }));
-  draw();
 }
 
 /* ---------- Oynatıcı ---------- */
@@ -141,7 +69,6 @@ function showPlayer(games) {
       frame.addEventListener('load', () => { keepWheelInside(frame); frame.focus(); });
       frame.src = game.url;
       stage.replaceChildren(frame);
-      rememberGame(game.id);
       // iPhone tam ekranı desteklemez; orada "Ayrı sayfada aç" kalır.
       $('full').hidden = !document.fullscreenEnabled;
     };
@@ -154,7 +81,7 @@ function showPlayer(games) {
     } else if (own && location.hash !== '#oyna') {
       // Telefonda bağlantı oyunu doğrudan açar.
       $('start').addEventListener('click', (e) => {
-        if (onPhone) return rememberGame(game.id);
+        if (onPhone) return;
         e.preventDefault();
         start();
       });
@@ -179,10 +106,7 @@ function showPlayer(games) {
   $('others-list').replaceChildren(...others.map(smallLink));
 }
 
-// Geri tuşuyla dönünce "Son oynadıkların" güncel görünsün.
-addEventListener('pageshow', (e) => { if (e.persisted && !$('stage')) location.reload(); });
-
-loadGames().then($('stage') ? showPlayer : showHome).catch((err) => {
+loadGames().then(showPlayer).catch((err) => {
   console.error(err);
   $('message').hidden = false;
   $('message').textContent = location.protocol === 'file:'

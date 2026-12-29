@@ -3,6 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* OYUNLAR: yeni oyun eklemek için bir kaydı kopyalayıp değiştir.
+   controls: [tuş, ne yapar] çiftleri. guideUrl (tanıtım sayfası) isteğe bağlıdır.
+   previewUrl: kartın üstüne gelince oynayan sessiz oynanış videosu (640x360, 4-5 sn), isteğe bağlı.
+   scenes: üstteki geniş vitrinin görselleri. theme: oyun görünürken sitenin renkleri, köşeleri ve havası
+   (toz, flas, kor, ruzgar, yaprak, seker). İkisi de yoksa kapak ve koyu tema kullanılır.
+   Tür ve etiket filtreleri bu listeden kendiliğinden oluşur. */
+const GAMES = [
+  {
+    "slug": "tek-nefes",
+    "title": "Tek Nefes",
+    "tagline": "Görevlerde tek atışta vur, arenada bot dalgalarına dayan.",
+    "description": "Piksel görünümlü bir 3D keskin nişancı oyunu. Sırayla açılan dokuz görevde rüzgârı, mesafeyi ve yürüyen hedefleri hesaplayıp tek atışta vurursun. Arenada dalga dalga gelen botlarla savaşır, topladığın puanlarla silah mağazasından yeni silahlar ve geliştirmeler alırsın.",
+    "genre": "Aksiyon",
+    "tags": ["3D", "Piksel Sanat", "Keskin Nişancı"],
+    "controls": [["W A S D", "yürü"], ["Fare", "nişan al"], ["Sol tuş", "ateş et"], ["Sağ tuş", "dürbün"], ["Tekerlek", "yakınlaştır"], ["Shift", "dürbünde nefes tut, değilse koş"], ["Boşluk", "görevde sipere gir, arenada zıpla"], ["C", "çömel"], ["1, 2 / Q", "silah değiştir (arena, poligon)"], ["R", "doldur"], ["Esc", "duraklat"]],
+    "mobileFriendly": true,
+    "coverUrl": "img/kart/tek-nefes.webp",
+    "previewUrl": "img/oynanis/tek-nefes.mp4",
+    "gameUrl": "tek-nefes/",
+    "guideUrl": "tek-nefes-oyna.html",
+    "scenes": ["img/sahne/tek-nefes-1.webp", "img/sahne/tek-nefes-2.webp"],
+    "theme": { "zemin": "#1a2a20", "yuzey": "#24382b", "kenar": "#3d5745", "vurgu": "#ff7a4d", "ikincil": "#b4c6b4", "kose": "0px", "font": "Ad Tek Nefes", "hava": "toz" },
+    "featured": true,
+    "releaseDate": "2026-12-25"
+  },
+  {
+    "slug": "kafa-topu",
+    "title": "3D Kafa Topu Pro",
+    "tagline": "Bire bir futbol. Kariyerde yüksel ya da aynı klavyede kapış.",
+    "description": "Bire bir 3D futbol oyunu. Kariyere Mahalle Kupası’nda Sokak Yıldızı’na karşı başlarsın. Hızlı maç, özel maç, antrenman ve aynı klavyede iki kişilik maç da var. Kazandığın altınla hızını, zıplamanı, kafanı ve şutunu geliştirirsin.",
+    "genre": "Spor",
+    "tags": ["3D", "Futbol", "İki Kişilik"],
+    "controls": [["W A S D", "koş"], ["Boşluk", "zıpla"], ["E", "şut (basılı tut: sert)"], ["Q", "kafa"], ["F", "göğüs"], ["R", "süper şut"], ["C", "kamera"], ["Esc", "duraklat"], ["2. oyuncu", "oklar koş, Enter zıpla, L şut, K kafa, J göğüs, sağ Shift süper"]],
+    "mobileFriendly": true,
+    "coverUrl": "img/kart/kafa-topu.webp",
+    "previewUrl": "img/oynanis/kafa-topu.mp4",
+    "gameUrl": "kafa-topu/",
+    "guideUrl": "kafa-topu-oyna.html",
+    "scenes": ["img/sahne/kafa-topu-1.webp", "img/sahne/kafa-topu-2.webp"],
+    "theme": { "zemin": "#0b1640", "yuzey": "#13225a", "kenar": "#2b3f8c", "vurgu": "#3fe08f", "ikincil": "#aab8e6", "kose": "4px", "font": "Ad Kafa Topu", "hava": "flas" },
+    "featured": true,
+    "releaseDate": "2026-12-25"
+  },
+  {
+    "slug": "kok",
+    "title": "KÖK",
+    "tagline": "Çalınan ateş için yeraltından tırman, düştükçe güçlen.",
+    "description": "Ilgaz’ın köyünün ateşi çalınmış ve yeraltına, Erlik Han’a götürülmüştür. Ateşi geri almak için ulu kayının köklerinden yukarı tırmanırsın. Yenilirsen Ocak’a dönersin; topladığın köz sende kalır ve bir sonraki tırmanışa daha güçlü başlarsın.",
+    "genre": "Aksiyon",
+    "tags": ["3D", "Roguelite", "Mitoloji"],
+    "controls": [["W A S D / oklar", "yürü"], ["Sol tuş / J", "silahla vur"], ["Sağ tuş / K", "davul: çevrendekileri savur"], ["Q / orta tuş", "öz vuruşu (öz dolunca)"], ["Boşluk", "atıl (bu sırada hasar almazsın)"], ["E", "konuş, kullan"], ["M", "sesi aç / kapat"], ["Esc / P", "duraklat"]],
+    "mobileFriendly": true,
+    "coverUrl": "img/kart/kok.webp",
+    "previewUrl": "img/oynanis/kok.mp4",
+    "gameUrl": "kok/",
+    "guideUrl": "kok-oyna.html",
+    "scenes": ["img/sahne/kok-1.webp", "img/sahne/kok-2.webp"],
+    "theme": { "zemin": "#1b0d0c", "yuzey": "#2a1613", "kenar": "#50291f", "vurgu": "#ff9a3d", "ikincil": "#cbab9b", "kose": "2px", "font": "Ad KÖK", "hava": "kor" },
+    "featured": false,
+    "releaseDate": "2026-12-25"
+  },
+  {
+    "slug": "poyraz",
+    "title": "Poyraz",
+    "tagline": "Zeplin tayfasına katıl, yük taşı, korsanlarla savaş.",
+    "description": "Dört tayfadan birini seçersin: dümende Sera, kazanda Demirhan, onarımda Talia, topun başında Orhan. Kalan üçünü bilgisayar yönetir. Üç liman arasında yük ve yolcu taşır, seviye atladıkça Uçuş, Savaş ve Ticaret dallarında yetenek açarsın.",
+    "genre": "Macera",
+    "tags": ["3D", "Zeplin", "Ticaret"],
+    "controls": [["W A S D / oklar", "yürü, dümende gemiyi yönet"], ["Fare", "etrafa bak"], ["Shift", "koş, dümende alçal"], ["Boşluk", "dümende yüksel"], ["E", "işin başına geç, bırak"], ["G", "konuş"], ["P", "liman: iş al, yük al, yola çık"], ["F", "iskeleye yanaş"], ["C", "gemiye dışarıdan bak"], ["T", "zamanı hızlandır"], ["Tab", "menü"], ["M", "harita"], ["Esc", "duraklat"]],
+    "mobileFriendly": true,
+    "coverUrl": "img/kart/poyraz.webp",
+    "previewUrl": "img/oynanis/poyraz.mp4",
+    "gameUrl": "poyraz/",
+    "guideUrl": "poyraz-oyna.html",
+    "scenes": ["img/sahne/poyraz-1.webp", "img/sahne/poyraz-2.webp"],
+    "theme": { "zemin": "#0e2e3b", "yuzey": "#16404f", "kenar": "#2f6375", "vurgu": "#ffb347", "ikincil": "#a9cbd3", "kose": "8px", "font": "Ad Poyraz", "hava": "ruzgar" },
+    "featured": false,
+    "releaseDate": "2026-12-25"
+  },
+  {
+    "slug": "bereket",
+    "title": "Bereket",
+    "tagline": "Ek, sula, topla, sat ve çiftliğini büyüt.",
+    "description": "Toprağı çapalar, eker, sular ve topladığın ürünü tezgâhına gelen köylülere satarsın. Turp, buğday, havuç, domates ve kabak yetiştirir, tavuk beslersin. Kazandıkça yeni tarlalar açar, tezgâhtar ve yardımcı robotla işi hızlandırırsın.",
+    "genre": "Simülasyon",
+    "tags": ["3D", "Çiftlik"],
+    "controls": [["W A S D / oklar", "yürü"], ["Boşluk / E", "çalış: çapala, ek, sula, topla (basılı tut)"], ["1-5 / tekerlek", "tohum seç"], ["M", "sesi aç / kapat"], ["Esc", "duraklat"]],
+    "mobileFriendly": true,
+    "coverUrl": "img/kart/bereket.webp",
+    "previewUrl": "img/oynanis/bereket.mp4",
+    "gameUrl": "bereket/",
+    "guideUrl": "bereket-oyna.html",
+    "scenes": ["img/sahne/bereket-1.webp", "img/sahne/bereket-2.webp"],
+    "theme": { "zemin": "#23330f", "yuzey": "#314718", "kenar": "#546f2c", "vurgu": "#ffd23f", "ikincil": "#c4d3a2", "kose": "14px", "font": "Ad Baloo", "hava": "yaprak" },
+    "featured": false,
+    "releaseDate": "2026-12-28"
+  },
+  {
+    "slug": "seker-diyari",
+    "title": "Şeker Diyarı",
+    "tagline": "Jöle atınla şeker diyarını gez, uyuyan balinayı uyandır.",
+    "description": "Jöle atınla Lolipop Ormanı, Kristal Vadisi, Donut Tepeleri, Dondurma Zirvesi ve Kek Bahçesi arasında dilediğin gibi gezersin. Beş hayvan dostunun her biri sana yeni bir güç verir. Hepsine yardım edince uyuyan balina uyanır.",
+    "genre": "Macera",
+    "tags": ["3D", "Açık Dünya"],
+    "controls": [["W A S D / oklar", "yürü"], ["Fare", "sürükleyip bak"], ["Tekerlek", "yaklaş, uzaklaş"], ["Boşluk", "zıpla (Süzülme gücü gelince basılı tut)"], ["Shift", "atıl (Atılma gücü gelince)"], ["E", "konuş"], ["K", "gelişim"], ["I", "çanta"], ["Esc / P", "duraklat"]],
+    "mobileFriendly": true,
+    "coverUrl": "img/kart/seker-diyari.webp",
+    "previewUrl": "img/oynanis/seker-diyari.mp4",
+    "gameUrl": "seker-diyari/",
+    "guideUrl": "seker-diyari-oyna.html",
+    "scenes": ["img/sahne/seker-diyari-1.webp", "img/sahne/seker-diyari-2.webp"],
+    "theme": { "zemin": "#25106b", "yuzey": "#351a8c", "kenar": "#5b39c4", "vurgu": "#ff8ac4", "ikincil": "#cabdf5", "kose": "18px", "font": "Ad Baloo", "hava": "seker" },
+    "featured": true,
+    "releaseDate": "2026-12-29"
+  }
+];
+</script>
 <title>Tarayıcı Oyunları: Ücretsiz, İndirmeden Oyna | mceson</title>
 <meta name="description" content="Ücretsiz tarayıcı oyunları: keskin nişancı, 3D futbol, aksiyon, zeplin ve çiftlik oyunu. İndirme ve üyelik yok, web sitesinde aç ve hemen oyna.">
 <meta property="og:title" content="mceson: ücretsiz tarayıcı oyunları">
@@ -24,35 +142,245 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="simge-192.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "mceson", "alternateName": "mceson.com", "url": "https://mceson.com/", "inLanguage": "tr"}</script>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#121216">
+<style>
+/* Vitrindeki oyun adlarının yazı tipleri: yalnız kullanılan harfler (OFL, yazi/) */
+@font-face { font-family: "Ad Tek Nefes"; src: url(data:font/woff2;base64,d09GMgABAAAAAANgABAAAAAAB3AAAAMGAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgV4cKgZgP1NUQVQqAFwRCAqCbII2ATYCJAMgCxIABCAFhAwHIAwHGw4GCJ6DceMcl0BE0JzigNZKb/tl8fD/x/C+v0yKIh9gBUhZ4bhstDOwbNvAxkmt0z3/v7XX+4bC3E4QdguIQZhPsLshla/IVqExgeMry5bVVyWhmoXE7D2p6enq/7932liA6ZoYeIiv17q/MXUO+ieaNJcm1teA1rQFlBVlYRpIttnQRyOYsCFmxzEk9og+z15WgEYABSEKIVCvi40NXb/7FOXzy14M5QSQKUDMGSeGQhAgCEwhptgQYo4p6rUijCARmdl9Y+4SYFKIpADyN/MQEVkckOgneM0j0wLIXYzYHn2IyCqbsvMlBioIhBCFEThipkO9Hn1bchsvAaCynCj3JJT7sg42PZV4Zvtv0A34n8pX4w00t+L5/y+o2IlBEEA8lXsw8Cxm4TmdCPRgK/6ARwCFolfaEJdDBejEySsJN0GzQoyi3feUT5ibibDMl/Mj9/MsTdAGQPrHWgC1gFZQDVbBGoBKADHx0dnaKKi9JkugWEp4iSimebyYjctiFEcJlaFE4hHjqSXEDgiW8WtVKVFiYM2IYMEdK1yD/VRKi32lyMXe53YmpsanYe2lcqnxqYkgD/+KWSM72RDGGmTTtAXb9YjtiNIyefmO3dxuZ36SjE9P4P01PZvd2s3s0mKk5OHdiVR2ehy27d5Bzm3tdXJ2ubNudCrDpXPZlY46eYLc9DgAAQKWtl+MLlac/Svk/BfwftgZA957Q235J68Iq2IaUI0BAj6Iu3IR4v0/TECGWWvLF2tlFufOB3kLCFDrIaWPQACAgkAdB0eVRYBziCSk2YGEKfdZwp33UyIMRJdEao4hsdIXsxoENEb6HQQK45kr4hK2OYL8AjyabYzNoj0VYGgPBW0xIoJ8tmlPLItxaQ854kKMVR7tknWegDgHs/UtX+hJcJ02apRfkC1ct2LEqrioUUYFdcOzZbSYO9xr/6OOeczwWxexzGEZMTZ98oz7HrjvmjNLLEeHYal590rE1gmGwxUUF6PVN6YyNMm8w09dFhexhgPkBduQex3pWGwB) format("woff2"); }
+@font-face { font-family: "Ad Kafa Topu"; src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: "Ad KÖK"; src: url(data:font/woff2;base64,d09GMgABAAAAAAPoABAAAAAAB2AAAAOOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhgbfBwwBmA/U1RBVEwAPBEICoM8gxEBNgIkAxQLDAAEIAWEHgcgDAcbFwZAHoPjbhliiiGGaPLnZRhcySOK3w+dvfcCJUChgRxKlqmPqqqLa310dcKyLCQLX4Uq34fPy15QwH9KecS2aabCAtBpj3sj8x+2cORUbb/WCnK+SMFq+t4W/14b/QNYoIHO3sWBLYtfkuLAbDRz9y9q+FBXjM06vd/3BwRrARFNEMFqpyViruSX1sL+2SCngf1zIa+DPRaG/4JMSDkdjBFEV8bFuLIXi6NC0RoAw3uUEk3Eio6W+qxw2BP3TMPlng+NMKCm6EbA7dXcPERJrABk435u3AO8VeJF+7GyE+jPqCZAIB9rFHCQsfCJ2IqutfSkXMFTBvB7zZtS1ijdTjRkFUOgfkG7A2iiYgMIKDRsxQi2Yp0Eo7oot70YUK4ZFoWhAJGBAY887mqM4hVgFrAeawGlBurUeVtrc3N5w15qcsdxx4bJ7QsLa+aeXHoTh3vbzr0Nra3bf/6YA5k8Nj+/es6D8Pr6yTWr52yLKXH809xFN28uUbXHdu1sXLda1byKkyc+38iHrh3bloaTeyOc8+JFJl+Cu2bu8+cmnpU9mPvwZSZfPLEqv/fMxPPHE3MuNOeizJ43cW619oN21U1dNulk3T5RYJSHSzOHNlot3jRjZCyzadOlI2Wt/KW9Pz4PTcP29xIjn2Nz5/3fd9vrmaNxFNVYNiovhptYHxIIYHi7QGpqrDf5tc0qGw3jhSCXrG0cI99eZnRjxYbTSFrTOlmSu0BSFTJR1zwQUdoxpShnrqwqbLKuZTAyVhZQ7Fab1eTesyLMP8m1Rg5wK+G5IPAl3rO9BX5e8/ib/Jmgj6MxpnsJbAR2DF9qGlMAClXlT+I6BzusUv8YM8w74MuW5cMAP6cNA4a4lc8sy5qAUQXCh+duPwfKYhBYPVKT/9/XZrjXGjj1peAICiNep7gXjLzWd8EaU2AkXm4R0OjY6ARd1vtMN5c9o7uDMaRH7I4/NepgMmWUAdamkzbB5mhoa+YZeyUbppmDHF26DeIoySnwiGiRokQhailIEVk0pOQ4UoOEiEqcLipSYrzNLfR4Cl04vYhACjxet17JIkSQU6b1eiLhxLpoRex8uxSHJ8RT6tZFjiMkoyQmFBF/etDwq/Xk62kIcaKFixQpSYpCtVI8poTV7hZKJFNPyqxFqYsOEWOwuwsNpG8b5RnAs6vN1kVDooi5r+HqV79JgoV0GGCIVwJQukz97z4fAA==) format("woff2"); }
+@font-face { font-family: "Ad Poyraz"; src: url(data:font/woff2;base64,d09GMgABAAAAAAOgAA8AAAAABoQAAANMAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbVBwaBmAAVBEICoNQgxIBNgIkAxwLEAAEIAWDJAcgDAcbMgVRVDCSCX4exsayx8KYYmXV6NJO41xciG5n+HjhByuPwfP8e72/9kmGLuncgp60ztTUP/GF9/7nmhcNNPxvVIFHiwi8qGAe8QjG89Xt/b0DyjCygAvtSBMNA2082f4HqIU9/zfTivx7goknNNag7HNRL9zAHegJBHhjiayBdxEemJx6lqmbY59QlYuK08c+EgFeAKAIYScEuGXRg15S6iMMHfA/BMipxT7CAAFCp4BwEl46EGEoIRTVb2n9lgC3uIYbYyNAZXsWsEHdZYE5+Ut5lfBHAaJ402bH/YFMXdVjVecG0ZY3gADkrwsgGwwooIEonIAoQjUIXk6KrhlJIFY3KJFq2v8HbbTEInMS8ItC+n8CABwA/MAFFgEnAS5MH0wO25zZnE69N3Mw0doSm+nxpJ6SbLXniZvkk85E8bx5zm0cMvPe5tQx9yYFaFVYluFCsp5JKxRzWzHeOrkzlRC39dx8nnr6EWe9TqbM7kl3qrmtfTJMPWT/82SmX6qM77GOuS0MMxVr3Xb5W4ymLbGeJT6GFZLPAaOt2qZYpttLRfO52FliRGflyHpgyZSxI7pUbvp2dNFmh70NnA0C63w5/1ylAP37HazqnHW9eZqxLkcob50cNbOU8X4c8rJr/e69626+XJbL4M+ax3U9nuf+cspUjPSTf02Y/WT87F/4L54UF08MPYEDh9FB7I0yBvNkHlCt8LGc9eoUy13hbN6s4aYldb8vTyVcXzzH89f9WOtzWX562oc1tv6GPdrmIQVaOgqOjFR1FG3r4eLPvZ5g3Yyu2t5qgfzdY6Fz3j9EB7i7gfLLHwFi6mDnxkcIVPrt9GjvALcLu27lhduSSzs5VgMnBUCgrUhBtE9C7g8Q8GwO10HtDMqGv4QMmSNa6eFyTXoocGiMAqCAEFANAgA4dICT6QLOQAVE1Bcofg+ApppfX1eBTYZkuQe7cMqxEAhVYhaDKQVaFG1gYmRsDOxlJD5wEvClAjGNKUFTs0Vlyo/nCbgkCpNkQGaptfWAgiVlAneahCaW06jA+pc8OJN4Whk0HVncPirNc+HTKO1ODNkIPZ5fvWfzwNTnL6C8RyYJyzMVjA2MjEwM7HZwQPb/KyF7Qv6fPn0uAA==) format("woff2"); }
+@font-face { font-family: "Ad Baloo"; src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: "Ad Baloo"; src: url(data:font/woff2;base64,d09GMgABAAAAAAMIAA8AAAAABdQAAAKvAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG2wcNgZgP1NUQVQqADQRCAqBYIFbATYCJAMQCwoABCAFg0wHIAwHG78EKI7Cca9EUYZY4gHxccTz0H79zp03XyWhnjbj2kS9bSbEn4DkyUsgkzQSisnB/t77xGy8CUhClBFXGaWpm1obE6jHTDJtA0/gwjWEEivQMNAukAkSJTQmmKTbJHb0JPjYI0NGRH51FPSaQxV67Xp7d6CfP5KWAHQV/kPP506kJAARQVQ9ukW3KOhWjMNiEkEoBUQ0CsGICOkWdVg773EkQxXEFxTCy0nxNgCgliXNDDjKXbQ3sAVVcpBqxjlVLZZ1W9wtYS2BCayaf1+ok0o/AnlbfIEZqCK6BeNQmAJ961RUGgpQBNLRzAAoaDAOIxiHNQOoqpCD//8xx1+3gMj/f2CACrpRsBrYBQyiH0w/SmxetYspHpineXBzgyq+pdReH0N7aE7PDblmTrt/rs31NbSvyDU3F6ji1fn911pe8+N75WRAXMogfrL9V65KITv7235Xw255FStdjxIkQ9eHQ1+MJ50asIldXqGVjfGgcmWgQFigs0dFTLFBCE+DhAC37rSzEIjvFXa/k1AzMtWRlZZk0SdPf8ZJvgM9DwpdiqdgGLDgvya6p1yBQp6r7W9VfgYx9L8SMc0XeH+/9TPgw72gqb/af8N1DqsJdCogtKO+y0BqpRDov+4p7CxSpG3+fw7roVDdQnYCgXI3gh5XLVB7MAEmiEETcMEfgkbLDKimuQcdJqWT6TQlM1ihP0v76TCajcwkSpItRbRIUdIIU6VMhQ5h7qIghJkKESdRYqZemLMUiWIgwji7iXRposyVIpUwaXVNaZKk0qVESaRo2zJdKEVhEsVTYiGWu2xJEEqqIlUy4i+6QkRKFydEChWKtChTpseCHXeW9DgOVQqpd6RlNE/I+ZFoiRIIk+QvtrwgrzuZhSxpUoQwlShOOAzwvxNa3PkG9V8+VusBAAA=) format("woff2"); unicode-range: U+015E; }
+@property --zemin { syntax: '<color>'; inherits: true; initial-value: #121216; }
+@property --yuzey { syntax: '<color>'; inherits: true; initial-value: #1a1a21; }
+@property --kenar { syntax: '<color>'; inherits: true; initial-value: #2a2a35; }
+@property --vurgu { syntax: '<color>'; inherits: true; initial-value: #FA5C5C; }
+@property --ikincil { syntax: '<color>'; inherits: true; initial-value: #9ca3af; }
+@font-face { font-family: Atkinson; font-display: swap; font-weight: 200 800; src: url(yazi/atkinson-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: Atkinson; font-display: swap; font-weight: 200 800; src: url(yazi/atkinson-latin-ext.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB; }
+:root { color-scheme: dark; --zemin: #121216; --yuzey: #1a1a21; --kenar: #2a2a35; --vurgu: #FA5C5C; --ikincil: #9ca3af; --yazi: #f3f4f6; --kose: 8px; --ust: 60px; --bosluk: clamp(14px, 2.2vw, 28px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { transition: --zemin 1.1s, --yuzey 1.1s, --kenar 1.1s, --vurgu 1.1s, --ikincil 1.1s; background: var(--zemin); color: var(--yazi); font: 400 1rem/1.5 Atkinson, system-ui, 'Segoe UI', Roboto, sans-serif; }
+body.kilitli { overflow: hidden; }
+a { color: inherit; text-underline-offset: .2em; }
+ul { list-style: none; }
+h1, h2, h3 { line-height: 1.2; font-weight: 700; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--yazi); outline-offset: 2px; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 16px; border: 1px solid var(--kenar); border-radius: min(var(--kose), 12px); background: var(--yuzey); font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--ikincil); }
+.btn.ana { border-color: var(--vurgu); background: var(--vurgu); color: #121216; font-weight: 700; }
+.btn.ana:hover { border-color: var(--yazi); background: var(--yazi); }
+
+/* Üst çubuk */
+.ust { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px 16px; min-height: var(--ust); padding: 8px var(--bosluk); border-bottom: 1px solid var(--kenar); background: var(--zemin); }
+.marka { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+.marka img { border-radius: min(var(--kose), 8px); }
+.ust .ara { flex: 1; max-width: 560px; margin-left: auto; }
+.ust input, .ust select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--kenar); border-radius: min(var(--kose), 12px); background: var(--yuzey); }
+.ust input::placeholder { color: var(--ikincil); opacity: 1; }
+#filtre-ac { display: none; }
+
+/* Vitrin: kendiliğinden değişen geniş sahne */
+.vitrin { position: relative; overflow: hidden; height: clamp(400px, 60vh, 620px); background: var(--zemin); isolation: isolate; }
+.vitrin-resim, .vitrin-resim img, #hava { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vitrin-resim img { object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 1.1s; }
+.vitrin-resim img.acik { opacity: 1; }
+.vitrin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--zemin), transparent 42%), linear-gradient(to right, var(--zemin) 2%, transparent 58%); }
+#hava { z-index: 1; pointer-events: none; -webkit-mask: linear-gradient(to right, transparent 12%, #000 52%); mask: linear-gradient(to right, transparent 12%, #000 52%); }
+.vitrin-yazi { position: absolute; z-index: 2; left: var(--bosluk); bottom: 76px; max-width: min(560px, calc(100% - var(--bosluk) * 2)); }
+.vitrin-yazi h2 { font-size: clamp(3rem, 7.5vw, 6.2rem); font-weight: 400; line-height: .95; text-shadow: 0 3px 24px var(--zemin); }
+.vitrin-yazi p { max-width: 42ch; margin: 12px 0 18px; font-size: 1.15rem; text-shadow: 0 1px 10px var(--zemin); }
+.vitrin-yazi .btn { min-height: 48px; padding-inline: 24px; }
+.vitrin-yazi .btn.ana { padding-inline: 42px; font-size: 1.15rem; }
+.vitrin-is { display: flex; flex-wrap: wrap; gap: 10px; }
+.degisti .vitrin-yazi { animation: gir .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes gir { from { opacity: 0; transform: translateX(-28px); } }
+.vitrin-alt { position: absolute; z-index: 2; inset: auto var(--bosluk) 10px; display: flex; align-items: center; gap: 12px; }
+.vitrin-sec { flex: 1; display: flex; gap: 10px; min-width: 0; }
+.vitrin-sec button { position: relative; flex: 1; min-width: 0; min-height: 46px; overflow: hidden; padding-top: 6px; border: 0; background: none; font-weight: 600; text-align: left; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 8px var(--zemin); cursor: pointer; }
+.vitrin-sec button:focus-visible, #durdur:focus-visible { outline-offset: -2px; }
+.vitrin-sec button::before, .vitrin-sec button::after { content: ''; position: absolute; inset: 4px 0 auto; height: 4px; background: rgb(255 255 255 / .34); }
+.vitrin-sec button::after { background: var(--vurgu); transform: scaleX(0); transform-origin: left; }
+.vitrin-sec button:hover::before { background: rgb(255 255 255 / .7); }
+.vitrin-sec [aria-current] { color: var(--vurgu); }
+.vitrin-sec [aria-current]::after { transform: scaleX(var(--dolu, 0)); }
+#durdur { flex: none; min-width: 92px; }
+
+/* Filtreler */
+.govde { display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+.yan { position: sticky; top: var(--ust); align-self: start; height: calc(100vh - var(--ust)); overflow-y: auto; padding: 20px; border-right: 1px solid var(--kenar); background: var(--yuzey); }
+.yan-bas { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.yan h2 { font-size: 1.1rem; }
+.yan fieldset { margin-top: 20px; border: 0; }
+.yan legend { margin-bottom: 6px; color: var(--ikincil); font-size: .9375rem; }
+.secenek { display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; }
+.secenek input { width: 17px; height: 17px; accent-color: var(--vurgu); }
+.secenek span:last-child { margin-left: auto; color: var(--ikincil); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.secenek:has(:checked) { color: var(--vurgu); font-weight: 700; }
+.secenek:has(:disabled) { color: var(--ikincil); cursor: default; }
+#temizle { width: 100%; margin-top: 20px; }
+#filtre-kapat { display: none; }
+.perde { display: none; }
+
+/* Liste */
+.icerik { min-width: 0; padding: 24px var(--bosluk) 32px; }
+.giris { color: var(--ikincil); }
+.giris.bolum { margin: 0; }
+.giris h1 { color: var(--yazi); font-size: 1.5rem; }
+.bolum { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 28px 0 12px; }
+.bolum h2 { font-size: 1.2rem; }
+.bolum p { color: var(--ikincil); font-size: .9375rem; }
+.serit { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--kenar) transparent; }
+.kapak { aspect-ratio: auto; min-height: 104px; }
+.one h3 { font-size: 1.05rem; }
+.one p { margin-top: 3px; color: var(--ikincil); font-size: .875rem; line-height: 1.35; }
+
+.kapak { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; background: var(--kenar); }
+.kapak svg { width: 26%; color: var(--ikincil); }
+.kapak img, .kapak video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.izgara { display: grid; margin-top: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 258px), 1fr)); gap: 16px; }
+.kart { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--kenar); border-radius: var(--kose); background: var(--yuzey); transition: transform .16s, border-color .16s; }
+.kart .kapak { border-bottom: 1px solid var(--kenar); }
+.kart-govde { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; }
+.kart h3 { font-size: 1.1rem; }
+.kart h3 a { text-decoration: none; }
+.kart h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: var(--kose); }
+.kart h3 a:focus-visible { outline: none; }
+.kart:has(a:focus-visible) { outline: 2px solid var(--yazi); outline-offset: 2px; }
+.kart p { display: -webkit-box; overflow: hidden; margin: 4px 0 12px; color: var(--ikincil); font-size: .9375rem; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.oyna-kat { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(18 18 22 / .62); opacity: 0; transition: opacity .16s; }
+.kart:has(a:focus-visible) .oyna-kat { opacity: 1; }
+@media (hover: hover) { .kart:hover { transform: scale(1.025); border-color: var(--vurgu); } .kart:hover .oyna-kat { opacity: 1; } }
+.kapak video { opacity: 0; transition: opacity .2s; }
+.oynuyor video { opacity: 1; }
+/* Oynanış görünürken karartma kalkar, düğme köşeye çekilir */
+.oynuyor .oyna-kat { place-items: end; padding: 8px; background: none; }
+.oynuyor .oyna-kat .btn { min-height: 34px; padding: 4px 14px; }
+.oynuyor .cihaz { visibility: hidden; }
+.cihaz { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px; }
+.cihaz li { padding: 2px 7px; border-radius: min(var(--kose), 8px); background: rgb(18 18 22 / .86); font-size: .8125rem; }
+.rozet { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.rozet li { padding: 1px 8px; border: 1px solid var(--kenar); border-radius: min(var(--kose), 8px); color: var(--ikincil); font-size: .8125rem; }
+.rozet .tur { border-color: transparent; background: var(--kenar); color: var(--yazi); }
+.bos { padding: 40px 0; }
+.bos p { margin-bottom: 14px; color: var(--ikincil); }
+
+.about { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--kenar); color: var(--ikincil); }
+.about h2, .about h3 { color: var(--yazi); }
+.about h2 { font-size: 1.2rem; }
+.about h3 { font-size: 1.05rem; }
+.about .lead, .about article p { max-width: 68ch; margin-top: 8px; }
+.about-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; margin-top: 28px; }
+.foot { margin-top: 40px; color: var(--ikincil); }
+
+/* Oynatıcı */
+.oynat-ust { display: flex; align-items: center; gap: 16px; min-height: var(--ust); padding: 8px var(--bosluk); border-bottom: 1px solid var(--kenar); }
+.oynat-ust h1 { overflow: hidden; font-size: 1.25rem; text-overflow: ellipsis; white-space: nowrap; }
+.oynat-ust h1:focus { outline: none; }
+.sahne-zemin { background: #08080a; }
+.sahne { position: relative; width: min(100%, calc((100vh - 136px) * 16 / 9)); min-width: min(100%, 480px); margin: 0 auto; aspect-ratio: 16 / 9; background: #08080a; }
+.sahne iframe { display: block; width: 100%; height: 100%; border: 0; }
+.sahne:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; }
+.sahne .kapak { height: 100%; }
+.sahne-oyna { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; background: rgb(18 18 22 / .5); text-align: center; }
+.sahne-oyna .btn { min-height: 54px; padding: 12px 44px; font-size: 1.2rem; }
+.sahne-oyna p { max-width: 36ch; padding: 4px 10px; border-radius: min(var(--kose), 8px); background: rgb(18 18 22 / .86); }
+.kontrol { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px var(--bosluk); border-bottom: 1px solid var(--kenar); background: var(--yuzey); }
+.oyun-alt { max-width: 1240px; margin: 0 auto; padding: 28px var(--bosluk) 32px; }
+.oyun-bilgi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 56px; }
+.oyun-alt h2 { margin-bottom: 12px; font-size: 1.2rem; }
+.oyun-bilgi p { max-width: 65ch; margin-bottom: 14px; }
+.oyun-bilgi .rozet { margin: 0 0 16px; }
+.tuslar div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px; align-items: baseline; padding: 6px 0; }
+.tuslar div + div { border-top: 1px solid var(--kenar); }
+.tuslar dd { color: var(--ikincil); }
+kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px; border-radius: min(var(--kose), 6px); background: var(--yuzey); font: 700 .875rem/1.6 Atkinson, sans-serif; }
+.diger { margin-top: 40px; }
+.diger .serit > a { flex: 0 0 min(210px, 56%); border-radius: min(var(--kose), 12px); font-weight: 600; text-decoration: none; scroll-snap-align: start; }
+.diger .kapak { margin-bottom: 6px; border: 1px solid var(--kenar); border-radius: min(var(--kose), 12px); }
+.diger a:hover .kapak { border-color: var(--vurgu); }
+.diger a:focus-visible { outline-offset: -2px; }
+
+.bildirim { position: fixed; left: 50%; bottom: 24px; z-index: 50; padding: 10px 18px; border-radius: min(var(--kose), 12px); background: var(--yazi); color: #121216; font-weight: 700; transform: translateX(-50%); }
+.bildirim:empty { display: none; }
+
+@media (max-width: 899px) {
+  .govde { display: block; }
+  #filtre-ac, #filtre-kapat { display: inline-flex; }
+  .yan { position: fixed; inset: 0 auto 0 0; z-index: 40; width: min(310px, 86vw); height: auto; visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; overscroll-behavior: contain; }
+  .secenek { min-height: 42px; }
+  .yan.acik { visibility: visible; transform: none; }
+  .yan.acik + .perde { display: block; position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / .6); }
+}
+@media (max-width: 760px) {
+  .vitrin { height: clamp(430px, 66vh, 560px); }
+  .vitrin-resim img { object-position: 66% 40%; }
+  .vitrin::after { background: linear-gradient(to top, var(--zemin) 12%, transparent 78%); }
+  #hava { -webkit-mask: linear-gradient(#000 35%, transparent 62%); mask: linear-gradient(#000 35%, transparent 62%); }
+  .vitrin-sec { gap: 6px; }
+  .vitrin-sec button { font-size: 0; }
+}
+@media (max-height: 480px) { .vitrin { height: 330px; } .vitrin-yazi { bottom: 62px; } .vitrin-yazi h2 { font-size: 3rem; } .vitrin-yazi p { margin: 6px 0 10px; font-size: 1rem; } }
+@media (max-width: 640px) {
+  .ust { flex-wrap: wrap; }
+  #filtre-ac { margin-left: auto; }
+  .ust .ara { order: 3; flex: 1 1 calc(100% - 170px); min-width: 0; margin: 0; }
+  .ust .sirala { order: 4; flex: 0 0 142px; }
+  .ust { gap: 10px 12px; }
+  .kontrol .btn { flex: 1 1 40%; }
+  .tuslar div { grid-template-columns: 8rem 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) { .vitrin-resim img.acik { animation: yaklas 14s ease-out both; } @keyframes yaklas { from { scale: 1; } to { scale: 1.07; } } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .kart:hover { transform: none; } }
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <p class="brand"><img src="favicon.svg" alt="" width="48" height="48">mceson</p>
-    <h1>Tarayıcı oyunları</h1>
-    <p>Ücretsiz web oyunları. Aç ve hemen oyna, indirme ve üyelik yok.</p>
+<div id="portal">
+  <header class="ust">
+    <a class="marka" href="./"><img src="favicon.svg" alt="" width="30" height="30">mceson</a>
+    <label class="ara"><span class="gizli">Oyun ara</span><input id="ara" type="search" placeholder="Oyun, tür ya da etiket ara" autocomplete="off"></label>
+    <label class="sirala"><span class="gizli">Sırala</span>
+      <select id="sirala">
+        <option value="one">Öne Çıkanlar</option>
+        <option value="yeni">En Yeni</option>
+        <option value="az">A-Z</option>
+      </select>
+    </label>
+    <button id="filtre-ac" class="btn" type="button" aria-expanded="false" aria-controls="yan">Filtreler</button>
   </header>
-  <main>
-    <section id="recent" class="recent" hidden>
-      <h2 class="sub">Son oynadıkların</h2>
-      <div id="recent-list" class="minis"></div>
-    </section>
-    <div id="filters" class="filters" hidden>
-      <label>Oyun ara <input id="search" type="search" autocomplete="off"></label>
-      <div id="chips" class="chips"></div>
+  <section id="vitrin" class="vitrin" aria-label="Vitrindeki oyun" hidden>
+    <div id="vitrin-resim" class="vitrin-resim"></div>
+    <canvas id="hava" aria-hidden="true"></canvas>
+    <div id="vitrin-yazi" class="vitrin-yazi">
+      <h2 id="vitrin-ad"></h2>
+      <p id="vitrin-soz"></p>
+      <div class="vitrin-is"><a id="vitrin-oyna" class="btn ana">Oyna</a><a id="vitrin-rehber" class="btn">Nasıl oynanır?</a></div>
     </div>
-    <p id="message" class="message" role="status" hidden></p>
-    <ul id="games" class="cards">
-      <li><a class="card" href="tek-nefes-oyna.html"><img src="img/tek-nefes.jpg" alt="Tek Nefes oyunundan bir sahne" width="1280" height="720"><div class="card-body"><h2>Tek Nefes</h2><p>Piksel keskin nişancı oyunu. Görevlerde tek atışta vur, arenada bot dalgalarına dayan, mağazadan yeni silahlar al.</p><ul class="tags"><li>Aksiyon</li><li>1 kişilik</li><li>Bilgisayar ve telefon</li></ul><span class="btn">Oyna</span></div></a></li>
-      <li><a class="card" href="kafa-topu-oyna.html"><img src="img/kafa-topu.jpg" alt="3D Kafa Topu Pro oyunundan bir sahne" width="1280" height="720"><div class="card-body"><h2>3D Kafa Topu Pro</h2><p>3D futbol maçları. Kariyerde yüksel ya da aynı klavyede iki kişi kapış.</p><ul class="tags"><li>Spor</li><li>1-2 kişilik</li><li>Bilgisayar ve telefon</li></ul><span class="btn">Oyna</span></div></a></li>
-      <li><a class="card" href="kok-oyna.html"><img src="img/kok.jpg" alt="KÖK oyunundan bir sahne" width="1280" height="720"><div class="card-body"><h2>KÖK</h2><p>3D aksiyon. Çalınan ateşi geri almak için yeraltından tırman, düştükçe güçlen.</p><ul class="tags"><li>Aksiyon</li><li>1 kişilik</li><li>Bilgisayar ve telefon</li></ul><span class="btn">Oyna</span></div></a></li>
-      <li><a class="card" href="poyraz-oyna.html"><img src="img/poyraz.jpg" alt="Poyraz oyunundan bir sahne" width="1280" height="720"><div class="card-body"><h2>Poyraz</h2><p>3D zeplin oyunu. Tayfandan birini seç, yük ve yolcu taşı, korsanlarla savaş.</p><ul class="tags"><li>Macera</li><li>1 kişilik</li><li>Bilgisayar ve telefon</li></ul><span class="btn">Oyna</span></div></a></li>
-      <li><a class="card" href="bereket-oyna.html"><img src="img/bereket.jpg" alt="Bereket oyunundan bir sahne" width="1280" height="720"><div class="card-body"><h2>Bereket</h2><p>3D çiftlik oyunu. Toprağı çapala, ek, sula, gelen müşterilere sat ve kazandıkça çiftliğini hızlandır.</p><ul class="tags"><li>Çiftlik</li><li>1 kişilik</li><li>Bilgisayar ve telefon</li></ul><span class="btn">Oyna</span></div></a></li>
-      <li><a class="card" href="seker-diyari-oyna.html"><img src="img/seker-diyari.jpg" alt="Şeker Diyarı oyunundan bir sahne" width="1280" height="720"><div class="card-body"><h2>Şeker Diyarı</h2><p>3D açık dünya oyunu. Jöle atınla şeker diyarını gez, beş dosttan yeni güçler öğren ve balinayı uyandır.</p><ul class="tags"><li>Macera</li><li>1 kişilik</li><li>Bilgisayar ve telefon</li></ul><span class="btn">Oyna</span></div></a></li>
-    </ul>
-    <section class="about">
+    <div class="vitrin-alt">
+      <div id="vitrin-sec" class="vitrin-sec" role="group" aria-label="Vitrindeki oyunu seç"></div>
+      <button id="durdur" class="btn" type="button">Durdur</button>
+    </div>
+  </section>
+  <div class="govde" id="govde">
+    <aside id="yan" class="yan" aria-label="Filtreler">
+      <div class="yan-bas"><h2 id="filtre-baslik">Filtreler</h2><button id="filtre-kapat" class="btn" type="button">Kapat</button></div>
+      <div id="gruplar"></div>
+      <button id="temizle" class="btn" type="button" hidden>Filtreleri Temizle</button>
+    </aside>
+    <div id="perde" class="perde"></div>
+    <main id="icerik" class="icerik">
+      <div class="giris bolum"><h1>Tarayıcı oyunları</h1><p id="sayi" role="status"></p></div>
+      <p class="giris">Ücretsiz. İndirme ve üyelik yok.</p>
+      <noscript><p class="giris">Oyun listesi için JavaScript gerekir. Oyunların sayfalarına aşağıdaki bağlantılardan ulaşabilirsin.</p></noscript>
+      <section>
+        <div id="izgara" class="izgara"></div>
+        <div id="bos" class="bos" hidden><p>Bu arama ve filtrelere uyan oyun yok.</p><button id="sifirla" class="btn" type="button">Tüm oyunları göster</button></div>
+      </section>
+      <section class="about">
       <h2>Oyunları tanı</h2>
       <p class="lead">mceson, web sitesinden çıkmadan oynanan Türkçe oyunlar sunar. Program kurmazsın, hesap açmazsın; ilerlemen kendi tarayıcında saklanır. Altı oyun da telefonda çalışır, 3D Kafa Topu Pro aynı klavyede iki kişiyle oynanır.</p>
       <div class="about-list">
@@ -94,9 +422,503 @@
         </article>
       </div>
     </section>
-  </main>
-<footer class="foot"><a href="gizlilik.html">Gizlilik</a></footer>
+      <footer class="foot"><a href="gizlilik.html">Gizlilik</a></footer>
+    </main>
+  </div>
 </div>
-<script src="app.js"></script>
+
+<div id="oynatici" hidden>
+  <header class="oynat-ust">
+    <a id="geri" class="btn" href="./">Tüm oyunlar</a>
+    <h1 id="oyun-ad" tabindex="-1"></h1>
+  </header>
+  <main>
+    <div class="sahne-zemin"><div id="sahne" class="sahne"></div></div>
+    <div class="kontrol">
+      <button id="tam" class="btn ana" type="button">Tam Ekran</button>
+      <button id="yeniden" class="btn" type="button">Yeniden Başlat</button>
+      <button id="kopyala" class="btn" type="button">Bağlantıyı Kopyala</button>
+      <a id="sekme" class="btn" target="_blank" rel="noopener">Yeni Sekmede Aç</a>
+    </div>
+    <div class="oyun-alt">
+      <div class="oyun-bilgi">
+        <section>
+          <h2>Oyun hakkında</h2>
+          <p id="oyun-yazi"></p>
+          <ul id="oyun-rozet" class="rozet"></ul>
+          <a id="rehber">Ayrıntılı oyun rehberi</a>
+        </section>
+        <section><h2>Kontroller</h2><dl id="tuslar" class="tuslar"></dl></section>
+      </div>
+      <section class="diger"><h2>Diğer Oyunlar</h2><div id="diger" class="serit"></div></section>
+    </div>
+  </main>
+</div>
+<div id="bildirim" class="bildirim" role="status"></div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const siteTitle = document.title;
+const onPhone = matchMedia('(hover: none) and (pointer: coarse)').matches;
+const narrow = matchMedia('(max-width: 899px)');
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+// "seker" yazan da "Şeker"i bulsun
+const fold = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+const gameHash = (g) => '#oyun=' + encodeURIComponent(g.slug);
+const usesMouse = (g) => g.controls.some(([key]) => /fare|tekerlek|sol tuş|sağ tuş|orta tuş/i.test(key));
+const deviceBadges = (g) => [usesMouse(g) ? 'Klavye + Fare' : 'Klavye', g.mobileFriendly ? 'Mobil' : 'Sadece Masaüstü'];
+
+function cover(game) {
+  const box = el('div', { className: 'kapak' });
+  // Görsel yoksa ya da yüklenmezse alttaki çizim görünür.
+  box.innerHTML = '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h20c7 0 11 7 12 15 .6 5-1 9-5 9-5 0-6-7-11-7H18c-5 0-6 7-11 7-4 0-5.600-4-5-9C3 11 7 4 14 4zM15 9v7M11.500 12.500h7"/><circle cx="31" cy="14.500" r="1.200"/><circle cx="35.500" cy="10.500" r="1.200"/></svg>';
+  if (game.coverUrl) {
+    const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', width: 800, height: 450 });
+    img.addEventListener('error', () => img.remove());
+    img.src = game.coverUrl;
+    box.append(img);
+  }
+  return box;
+}
+
+const badges = (g) => [el('li', { className: 'tur', textContent: g.genre }), ...g.tags.map((t) => el('li', { textContent: t }))];
+
+// Kartın üstüne gelince (ya da klavyeyle odaklanınca) oynanış videosu başlar.
+function addPreview(box, pic, g) {
+  if (!g.previewUrl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let video = null;
+  let timer = 0;
+  const play = () => {
+    if (video) return;
+    video = el('video', { muted: true, loop: true, playsInline: true, disablePictureInPicture: true, ariaHidden: 'true' });
+    const own = video;
+    own.addEventListener('playing', () => { if (own === video) pic.classList.add('oynuyor'); }, { once: true });
+    own.src = g.previewUrl;
+    pic.querySelector('.cihaz').before(own);
+    own.play().catch(() => {}); // açılmazsa kapak görünmeye devam eder
+  };
+  const stop = () => {
+    clearTimeout(timer);
+    if (!video) return;
+    pic.classList.remove('oynuyor');
+    video.pause();
+    video.removeAttribute('src');
+    video.load(); // yarım kalan indirmeyi bırakır
+    video.remove();
+    video = null;
+  };
+  // Fare kartların üstünden geçip giderken boşuna indirme
+  box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') timer = setTimeout(play, 120); });
+  box.addEventListener('pointerleave', stop);
+  box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) play(); });
+  box.addEventListener('focusout', stop);
+  box.addEventListener('click', stop);
+}
+
+function card(g) {
+  const pic = cover(g);
+  pic.append(
+    el('ul', { className: 'cihaz' }, ...deviceBadges(g).map((t) => el('li', { textContent: t }))),
+    el('div', { className: 'oyna-kat', ariaHidden: 'true' }, el('span', { className: 'btn ana', textContent: 'Oyna' })));
+  const box = el('article', { className: 'kart' }, pic,
+    el('div', { className: 'kart-govde' },
+      el('h3', {}, el('a', { href: gameHash(g), textContent: g.title })),
+      el('p', { textContent: g.tagline }),
+      el('ul', { className: 'rozet' }, ...badges(g))));
+  addPreview(box, pic, g);
+  return box;
+}
+
+/* ---------- Arama, filtre, sıralama ---------- */
+const unique = (list) => [...new Set(list)].sort((a, b) => a.localeCompare(b, 'tr'));
+const GROUPS = [
+  { name: 'Platform / Kontrol', options: [
+    ['Klavye + Fare', usesMouse],
+    ['Mobil Uyumlu', (g) => g.mobileFriendly],
+    ['Sadece Masaüstü', (g) => !g.mobileFriendly]] },
+  { name: 'Tür', options: unique(GAMES.map((g) => g.genre)).map((x) => [x, (g) => g.genre === x]) },
+  { name: 'Etiketler', options: unique(GAMES.flatMap((g) => g.tags)).map((x) => [x, (g) => g.tags.includes(x)]) },
+];
+const byDate = (a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.title.localeCompare(b.title, 'tr');
+const SORTS = {
+  one: (a, b) => b.featured - a.featured || byDate(a, b),
+  yeni: byDate,
+  az: (a, b) => a.title.localeCompare(b.title, 'tr'),
+};
+
+$('gruplar').append(...GROUPS.map((group) => el('fieldset', {}, el('legend', { textContent: group.name }),
+  ...group.options.map((option) => {
+    const count = GAMES.filter(option[1]).length;
+    const box = el('input', { type: 'checkbox', disabled: !count });
+    box.addEventListener('change', draw);
+    option.push(box);
+    return el('label', { className: 'secenek' }, box, el('span', { textContent: option[0] }), el('span', { textContent: count }));
+  }))));
+
+function draw() {
+  const words = fold($('ara').value).split(/\s+/).filter(Boolean);
+  // Aynı gruptaki seçimlerden biri yeter, farklı grupların hepsi tutmalı.
+  const chosen = GROUPS.map((group) => group.options.filter((o) => o[2].checked)).filter((list) => list.length);
+  const active = chosen.flat().length;
+  const found = GAMES.filter((g) => {
+    const text = fold([g.title, g.tagline, g.description, g.genre, ...g.tags].join(' '));
+    return words.every((w) => text.includes(w)) && chosen.every((list) => list.some((o) => o[1](g)));
+  }).sort(SORTS[$('sirala').value]);
+
+  $('izgara').replaceChildren(...found.map(card));
+  $('sayi').textContent = found.length + ' oyun';
+  $('bos').hidden = found.length > 0;
+  $('temizle').hidden = !active;
+  $('filtre-baslik').textContent = $('filtre-ac').textContent = active ? `Filtreler (${active})` : 'Filtreler';
+}
+
+function clearFilters() {
+  for (const group of GROUPS) for (const option of group.options) option[2].checked = false;
+  draw();
+}
+
+$('ara').addEventListener('input', draw);
+$('sirala').addEventListener('change', draw);
+$('temizle').addEventListener('click', () => { clearFilters(); $('gruplar').querySelector('input:enabled').focus(); });
+$('sifirla').addEventListener('click', () => { $('ara').value = ''; clearFilters(); $('ara').focus(); });
+
+// Vitrin ekranı kapladığında sonuçlar aşağıda kalmasın
+function showResults() {
+  const top = $('govde').getBoundingClientRect().top;
+  if (top > innerHeight * .45) scrollBy({ top: top - document.querySelector('.ust').offsetHeight, behavior: 'smooth' });
+}
+$('ara').addEventListener('input', () => { if ($('ara').value.trim()) showResults(); });
+
+/* ---------- Tema ---------- */
+const THEME_KEYS = ['zemin', 'yuzey', 'kenar', 'vurgu', 'ikincil', 'kose'];
+function setTheme(game) {
+  for (const key of THEME_KEYS) {
+    if (game.theme?.[key]) document.body.style.setProperty('--' + key, game.theme[key]);
+    else document.body.style.removeProperty('--' + key);
+  }
+  document.querySelector('meta[name="theme-color"]').content = game.theme?.zemin ?? '#121216';
+}
+
+/* ---------- Vitrin ---------- */
+const SLIDE_MS = 9000; // bir oyunun vitrinde kalma süresi
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slides = [...GAMES].sort(SORTS.one);
+const layers = new Map(); // oyun -> görselleri
+let slide = -1;
+let elapsed = 0;
+let playing = !calm;
+let onScreen = false;
+let touching = false;
+
+function sceneImages(game) {
+  if (!layers.has(game)) {
+    const list = (game.scenes?.length ? game.scenes : [game.coverUrl]).filter(Boolean).map((src) => {
+      const img = el('img', { alt: '', decoding: 'async' });
+      img.addEventListener('error', () => { img.remove(); layers.set(game, layers.get(game).filter((x) => x !== img)); });
+      img.src = src;
+      return img;
+    });
+    layers.set(game, list);
+    $('vitrin-resim').append(...list);
+  }
+  return layers.get(game);
+}
+
+function showImage(index) {
+  const list = sceneImages(slides[slide]);
+  const shown = list[index] ?? list[0];
+  for (const img of $('vitrin-resim').children) img.classList.toggle('acik', img === shown);
+}
+
+function showSlide(i) {
+  slide = (i + slides.length) % slides.length;
+  elapsed = 0;
+  const game = slides[slide];
+  $('vitrin-ad').textContent = game.title;
+  $('vitrin-ad').style.fontFamily = game.theme?.font ? `"${game.theme.font}", Atkinson, sans-serif` : '';
+  $('vitrin-ad').style.fontWeight = game.theme?.font ? '' : 800;
+  $('vitrin-soz').textContent = game.tagline;
+  $('vitrin-oyna').href = gameHash(game);
+  $('vitrin-rehber').hidden = !game.guideUrl;
+  if (game.guideUrl) $('vitrin-rehber').href = game.guideUrl;
+  [...$('vitrin-sec').children].forEach((b, n) => n === slide ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  $('vitrin').classList.remove('degisti');
+  void $('vitrin').offsetWidth; // giriş hareketini yeniden başlatır
+  $('vitrin').classList.add('degisti');
+  showImage(0);
+  sceneImages(slides[(slide + 1) % slides.length]); // sıradaki görseller hazır beklesin
+  setTheme(game);
+  air.start(game);
+}
+
+function setPlaying(on) {
+  playing = on;
+  $('durdur').textContent = on ? 'Durdur' : 'Oynat';
+}
+
+// Oyunun havası: kor, şeker, rüzgâr... Tek tuvalde, az sayıda parçacıkla çizilir.
+const air = {
+  kinds: {
+    // n: sayı, vx/vy: hız (piksel/sn), s: boy aralığı, c: renkler
+    toz: { n: 34, vx: 16, vy: -4, s: [3, 6], c: ['#fff6e0', '#ffd9a0'], a: .6 },
+    kor: { n: 46, vx: 8, vy: -58, s: [2, 5], c: ['#ff9a3d', '#ff5a2a', '#ffd27a'], a: .9 },
+    ruzgar: { n: 22, vx: 420, vy: 0, s: [90, 240], c: ['#ffffff'], a: .4 },
+    yaprak: { n: 24, vx: 46, vy: 34, s: [8, 14], c: ['#ffd23f', '#a6d84a', '#ff9ec0', '#f28c38'], a: .85 },
+    seker: { n: 34, vx: -10, vy: 46, s: [14, 24], c: ['#ff8ac4', '#5ff0e0', '#ffd75e', '#ffffff'], a: .85 },
+    flas: { n: 26, vx: 0, vy: 0, s: [8, 20], c: ['#ffffff', '#cfe3ff'], a: 1 },
+  },
+  start(game) {
+    this.kind = calm ? null : this.kinds[game.theme?.hava];
+    this.name = game.theme?.hava;
+    const c = $('hava');
+    c.width = c.clientWidth;
+    c.height = c.clientHeight;
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    this.bits = Array.from({ length: this.kind?.n ?? 0 }, () => {
+      const k = this.kind;
+      return { x: Math.random() * c.width, y: Math.random() * c.height, z: .5 + Math.random(), t: Math.random() * 6.28,
+        s: k.s[0] + Math.random() * (k.s[1] - k.s[0]), c: k.c[Math.floor(Math.random() * k.c.length)] };
+    });
+  },
+  draw(dt) {
+    const k = this.kind;
+    if (!k) return;
+    const c = $('hava');
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    for (const p of this.bits) {
+      p.t += dt * 1.6 * p.z;
+      p.x += (k.vx * p.z + (this.name === 'ruzgar' ? 0 : Math.sin(p.t) * 12)) * dt;
+      p.y += k.vy * p.z * dt;
+      const m = p.s + 10;
+      if (p.x < -m) p.x = c.width + m; else if (p.x > c.width + m) p.x = -m;
+      if (p.y < -m) p.y = c.height + m; else if (p.y > c.height + m) p.y = -m;
+      g.fillStyle = p.c;
+      g.globalAlpha = k.a;
+      if (this.name === 'toz') g.fillRect(Math.round(p.x / 3) * 3, Math.round(p.y / 3) * 3, Math.round(p.s), Math.round(p.s));
+      else if (this.name === 'kor') {
+        g.globalAlpha = k.a * (.55 + .45 * Math.sin(p.t * 4));
+        g.beginPath(); g.arc(p.x, p.y, p.s / 2, 0, 7); g.fill();
+      } else if (this.name === 'ruzgar') {
+        g.globalAlpha = k.a * (.4 + .6 * Math.abs(Math.sin(p.t)));
+        g.fillRect(p.x - p.s, p.y, p.s, 1.5);
+      } else if (this.name === 'flas') {
+        // Tribünde çakan fotoğraf makineleri: üst yarıda, kısa ve seyrek
+        const f = Math.max(0, Math.sin(p.t) * 14 - 13);
+        if (!f) continue;
+        g.globalAlpha = f * .9;
+        const y = p.y * .4 + 10;
+        g.beginPath(); g.moveTo(p.x - p.s, y); g.quadraticCurveTo(p.x, y, p.x, y - p.s); g.quadraticCurveTo(p.x, y, p.x + p.s, y);
+        g.quadraticCurveTo(p.x, y, p.x, y + p.s); g.quadraticCurveTo(p.x, y, p.x - p.s, y); g.fill();
+      } else {
+        g.save(); g.translate(p.x, p.y); g.rotate(p.t);
+        g.beginPath();
+        if (this.name === 'yaprak') g.ellipse(0, 0, p.s, p.s * .42 * Math.abs(Math.cos(p.t * 1.3)) + 1, 0, 0, 7);
+        else g.roundRect(-p.s / 2, -3.5, p.s, 7, 3.5);
+        g.fill(); g.restore();
+      }
+    }
+    g.globalAlpha = 1;
+  },
+};
+
+let last = 0;
+function frame(now) {
+  if (!onScreen) { last = 0; return; }
+  const dt = last ? Math.min(now - last, 100) : 0;
+  last = now;
+  air.draw(dt / 1000);
+  if (playing && !touching) {
+    const before = elapsed;
+    elapsed += dt;
+    if (before < SLIDE_MS / 2 && elapsed >= SLIDE_MS / 2) showImage(1);
+    // Sıradaki görsel inmediyse boş sahneye geçme, bekle
+    const next = sceneImages(slides[(slide + 1) % slides.length])[0];
+    if (elapsed >= SLIDE_MS && (!next || next.complete)) showSlide(slide + 1);
+    $('vitrin-sec').children[slide].style.setProperty('--dolu', Math.min(1, elapsed / SLIDE_MS));
+  }
+  requestAnimationFrame(frame);
+}
+
+if (slides.length) {
+  $('vitrin').hidden = false;
+  $('vitrin-sec').append(...slides.map((g, i) => {
+    const b = el('button', { type: 'button', textContent: g.title, ariaLabel: g.title });
+    b.addEventListener('click', () => { if (i !== slide) showSlide(i); });
+    return b;
+  }));
+  $('durdur').addEventListener('click', () => setPlaying(!playing));
+  // Düğmelere uzanan ya da klavyeyle gezen kişinin altından sahne kaymasın
+  $('vitrin-yazi').addEventListener('pointerenter', (e) => { touching = e.pointerType === 'mouse'; });
+  $('vitrin-yazi').addEventListener('pointerleave', () => { touching = false; });
+  $('vitrin-yazi').addEventListener('focusin', (e) => { touching = e.target.matches(':focus-visible'); });
+  $('vitrin-yazi').addEventListener('focusout', () => { touching = false; });
+  new IntersectionObserver(([entry]) => {
+    const was = onScreen;
+    onScreen = entry.isIntersecting;
+    if (onScreen && !was) requestAnimationFrame(frame);
+  }, { threshold: .15 }).observe($('vitrin'));
+  addEventListener('resize', () => { if (slides[slide]) air.start(slides[slide]); });
+  setPlaying(playing);
+}
+
+/* ---------- Mobil filtre çekmecesi ---------- */
+function drawer(open) {
+  if ($('yan').classList.contains('acik') === open) return;
+  $('yan').classList.toggle('acik', open);
+  $('filtre-ac').setAttribute('aria-expanded', open);
+  document.body.classList.toggle('kilitli', open);
+  $('icerik').inert = open;
+  document.querySelector('.ust').inert = open;
+  (open ? $('filtre-kapat') : $('filtre-ac')).focus();
+}
+$('filtre-ac').addEventListener('click', () => drawer(true));
+$('filtre-kapat').addEventListener('click', () => { drawer(false); if (!$('temizle').hidden) showResults(); });
+$('perde').addEventListener('click', () => $('filtre-kapat').click());
+narrow.addEventListener('change', () => drawer(false));
+
+/* ---------- Oynatıcı ---------- */
+let current = null;
+let listScroll = 0;
+
+function toast(text) {
+  $('bildirim').textContent = text;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { $('bildirim').textContent = ''; }, 2600);
+}
+
+// Oyunda tekerlek çevrilince arkadaki sayfa kaymasın; oyunun kendi listeleri kaymaya devam etsin.
+function keepWheelInside(frame) {
+  try {
+    const win = frame.contentWindow;
+    win.addEventListener('wheel', (e) => {
+      for (let n = e.target; n && n.nodeType === 1; n = n.parentElement) {
+        const scrolls = /auto|scroll/.test(win.getComputedStyle(n).overflowY);
+        const room = e.deltaY < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1;
+        if (scrolls && room) return;
+      }
+      e.preventDefault();
+    }, { passive: false });
+  } catch { /* başka sitedeki oyuna erişilemez */ }
+}
+
+function startGame() {
+  const frame = el('iframe', { title: current.title, allow: 'autoplay; fullscreen; gamepad' });
+  frame.addEventListener('load', () => { keepWheelInside(frame); frame.focus(); });
+  frame.src = current.gameUrl;
+  $('sahne').replaceChildren(frame);
+  $('yeniden').hidden = false;
+  $('tam').hidden = !document.fullscreenEnabled; // iPhone tam ekranı desteklemez
+}
+
+// Telefonda çerçeve oyuna dar gelir: "Oyna" oyunu tam sayfa açar.
+function showPhoneStart() {
+  const layer = el('div', { className: 'sahne-oyna' });
+  if (current.mobileFriendly) layer.append(el('a', { className: 'btn ana', href: current.gameUrl, textContent: 'Oyna' }));
+  else {
+    const anyway = el('button', { className: 'btn', type: 'button', textContent: 'Yine de aç' });
+    anyway.addEventListener('click', startGame);
+    layer.append(el('p', { textContent: 'Bu oyun klavye ve fare ister. Telefonda oynanamayabilir.' }), anyway);
+  }
+  $('sahne').replaceChildren(cover(current), layer);
+  $('yeniden').hidden = $('tam').hidden = true;
+}
+
+function openGame(game) {
+  if (!current) listScroll = scrollY;
+  drawer(false);
+  current = game;
+  setTheme(game);
+  touching = false;
+  document.title = game.title + ' oyna | mceson';
+  $('oyun-ad').textContent = game.title;
+  $('sekme').href = game.gameUrl;
+  $('oyun-yazi').textContent = game.description;
+  $('oyun-rozet').replaceChildren(...badges(game), ...deviceBadges(game).map((t) => el('li', { textContent: t })));
+  $('rehber').hidden = !game.guideUrl;
+  if (game.guideUrl) $('rehber').href = game.guideUrl;
+  $('tuslar').replaceChildren(...game.controls.map(([key, what]) =>
+    el('div', {}, el('dt', {}, el('kbd', { textContent: key })), el('dd', { textContent: what }))));
+  $('diger').replaceChildren(...GAMES.filter((g) => g !== game)
+    .sort((a, b) => (b.genre === game.genre) - (a.genre === game.genre) || SORTS.one(a, b))
+    .map((g) => el('a', { href: gameHash(g) }, cover(g), el('span', { textContent: g.title }))));
+  $('diger').scrollLeft = 0;
+  $('portal').hidden = true;
+  $('oynatici').hidden = false;
+  scrollTo(0, 0);
+  $('oyun-ad').focus({ preventScroll: true });
+  if (onPhone) showPhoneStart(); else startGame();
+}
+
+function closeGame() {
+  const last = current;
+  current = null;
+  $('sahne').replaceChildren(); // oyunu ve sesini durdurur
+  document.title = siteTitle;
+  $('oynatici').hidden = true;
+  $('portal').hidden = false;
+  if (slide < 0) showSlide(slides.indexOf(last)); else { setTheme(slides[slide]); air.start(slides[slide]); }
+  scrollTo(0, listScroll);
+  $('izgara').querySelector(`a[href="${gameHash(last)}"]`)?.focus({ preventScroll: true });
+}
+
+// Hangi ekranın açık olduğunu yalnız adres belirler; geri ve ileri tuşları da bu yüzden çalışır.
+function route() {
+  let slug = null;
+  try { slug = decodeURIComponent(location.hash.match(/^#oyun=(.+)$/)?.[1] ?? ''); } catch { /* bozuk bağlantı */ }
+  const game = GAMES.find((g) => g.slug === slug) ?? null;
+  if (slug && !game) toast('Bu oyun bulunamadı');
+  if (game === current) return;
+  if (game) openGame(game); else closeGame();
+}
+function leave() {
+  history.pushState(null, '', location.pathname + location.search);
+  route();
+}
+addEventListener('hashchange', route);
+addEventListener('popstate', route);
+
+$('geri').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  leave();
+});
+// Oyunun içindeyken Esc oyuna gider ve onu duraklatır; oyun dışındayken oynatıcıyı kapatır.
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || document.fullscreenElement) return;
+  if ($('yan').classList.contains('acik')) drawer(false);
+  else if (current) leave();
+});
+
+$('yeniden').addEventListener('click', startGame);
+$('tam').addEventListener('click', async () => {
+  try { await $('sahne').requestFullscreen(); } catch { toast('Tarayıcı tam ekrana izin vermedi'); }
+  $('sahne').querySelector('iframe')?.focus();
+});
+$('kopyala').addEventListener('click', async () => {
+  const link = location.href;
+  try { await navigator.clipboard.writeText(link); } catch {
+    const box = el('textarea', { value: link });
+    document.body.append(box);
+    box.select();
+    const ok = document.execCommand('copy');
+    box.remove();
+    $('kopyala').focus();
+    if (!ok) return toast('Kopyalanamadı, adres çubuğundan kopyala');
+  }
+  toast('Kopyalandı');
+});
+
+draw();
+route();
+if (!current && slides.length) showSlide(0);
+</script>
 </body>
 </html>
