@@ -109,5 +109,27 @@
       ["M", "sesi aç / kapat"],
       ["Esc", "duraklat"]
     ]
+  },
+  {
+    "id": "seker-diyari",
+    "title": "Şeker Diyarı",
+    "description": "3D açık dünya oyunu. Jöle atınla şeker diyarını gez, beş dosttan yeni güçler öğren ve balinayı uyandır.",
+    "url": "seker-diyari/",
+    "page": "seker-diyari-oyna.html",
+    "cover": "img/seker-diyari.jpg",
+    "category": "Macera",
+    "devices": ["bilgisayar", "telefon"],
+    "players": [1],
+    "controls": [
+      ["W A S D / oklar", "yürü"],
+      ["Fare", "sürükleyip bak"],
+      ["Tekerlek", "yaklaş, uzaklaş"],
+      ["Boşluk", "zıpla (Süzülme gücü gelince basılı tut)"],
+      ["Shift", "atıl (Atılma gücü gelince)"],
+      ["E", "konuş"],
+      ["K", "gelişim"],
+      ["I", "çanta"],
+      ["Esc / P", "duraklat"]
+    ]
   }
 ]
