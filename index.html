@@ -269,9 +269,15 @@ button, input, select { font: inherit; color: inherit; }
 .bos { padding: 40px 0; }
 .bos p { margin-bottom: 14px; color: var(--ikincil); }
 
-.about { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--kenar); color: var(--ikincil); }
+.about { margin-top: 48px; color: var(--ikincil); }
 .about h2, .about h3 { color: var(--yazi); }
 .about h2 { font-size: 1.2rem; }
+.about summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 10px 18px; border: 1px solid var(--kenar); border-radius: min(var(--kose), 12px); background: var(--yuzey); color: var(--yazi); list-style: none; cursor: pointer; }
+.about summary::-webkit-details-marker { display: none; }
+.about summary:hover { border-color: var(--ikincil); }
+.about summary svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--vurgu); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.about[open] summary svg { transform: rotate(180deg); }
+.about[open] .lead { margin-top: 20px; }
 .about h3 { font-size: 1.05rem; }
 .about .lead, .about article p { max-width: 68ch; margin-top: 8px; }
 .about-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; margin-top: 28px; }
@@ -392,8 +398,8 @@ kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px
         <div id="izgara" class="izgara"></div>
         <div id="bos" class="bos" hidden><p>Bu arama ve filtrelere uyan oyun yok.</p><button id="sifirla" class="btn" type="button">Tüm oyunları göster</button></div>
       </section>
-      <section class="about">
-      <h2>Oyunları tanı</h2>
+      <details class="about">
+      <summary><h2>Oyunlar hakkında</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <p class="lead">mceson, web sitesinden çıkmadan oynanan Türkçe oyunlar sunar. Program kurmazsın, hesap açmazsın; ilerlemen kendi tarayıcında saklanır. Altı oyun da telefonda çalışır, 3D Kafa Topu Pro aynı klavyede iki kişiyle oynanır.</p>
       <div class="about-list">
         <article>
@@ -433,7 +439,7 @@ kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px
           <p><a href="seker-diyari-oyna.html">Şeker Diyarı nasıl oynanır?</a></p>
         </article>
       </div>
-    </section>
+    </details>
       <footer class="foot">
         <section class="iletisim" id="iletisim" aria-label="İletişim">
           <div>
