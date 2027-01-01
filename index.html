@@ -121,9 +121,9 @@ const GAMES = [
   }
 ];
 </script>
-<title>Tarayıcı Oyunları: Ücretsiz, İndirmeden Oyna | mceson</title>
-<meta name="description" content="Ücretsiz tarayıcı oyunları: keskin nişancı, 3D futbol, aksiyon, zeplin ve çiftlik oyunu. İndirme ve üyelik yok, web sitesinde aç ve hemen oyna.">
-<meta property="og:title" content="mceson: ücretsiz tarayıcı oyunları">
+<title>Ücretsiz 3D Türkçe Tarayıcı Oyunları | mceson</title>
+<meta name="description" content="Altı ücretsiz 3D Türkçe tarayıcı oyunu: keskin nişancı, futbol, aksiyon, zeplin, çiftlik ve macera. İndirme ve üyelik yok, bilgisayarda ve telefonda oyna.">
+<meta property="og:title" content="mceson: ücretsiz 3D Türkçe tarayıcı oyunları">
 <meta property="og:description" content="Tarayıcıda aç, hemen oyna. İndirme ve üyelik yok.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -141,7 +141,7 @@ const GAMES = [
 <link rel="icon" href="simge-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="simge-192.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "mceson", "alternateName": "mceson.com", "url": "https://mceson.com/", "inLanguage": "tr"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mceson.com/#site", "name": "mceson", "alternateName": "mceson.com", "url": "https://mceson.com/", "inLanguage": "tr", "publisher": {"@id": "https://mceson.com/#kurum"}}, {"@type": "Organization", "@id": "https://mceson.com/#kurum", "name": "mceson", "url": "https://mceson.com/", "logo": "https://mceson.com/simge-192.png", "email": "mcesonsocial@gmail.com", "sameAs": ["https://www.instagram.com/mcesonsocial/", "https://www.youtube.com/@mcesongames"]}, {"@type": "ItemList", "name": "mceson oyunları", "numberOfItems": 6, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "VideoGame", "name": "Şeker Gezegeni", "url": "https://mceson.com/seker-diyari-oyna.html", "image": "https://mceson.com/img/seker-diyari.jpg", "description": "Küre biçiminde bir gezegen, altı jöle bölgesi, beş dost ve üç uydu", "genre": ["Macera", "açık dünya"], "inLanguage": "tr", "gamePlatform": ["Web tarayıcısı"], "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 2, "item": {"@type": "VideoGame", "name": "3D Kafa Topu Pro", "url": "https://mceson.com/kafa-topu-oyna.html", "image": "https://mceson.com/img/kafa-topu.jpg", "description": "Bire bir maç, kariyer ve 20 kademeli ücretsiz sezon", "genre": ["Spor", "futbol"], "inLanguage": "tr", "gamePlatform": ["Web tarayıcısı"], "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 3, "item": {"@type": "VideoGame", "name": "Tek Nefes", "url": "https://mceson.com/tek-nefes-oyna.html", "image": "https://mceson.com/img/tek-nefes.jpg", "description": "Dokuz görev, rüzgâr, botlarla arena ve silah mağazası", "genre": ["Aksiyon", "keskin nişancı"], "inLanguage": "tr", "gamePlatform": ["Web tarayıcısı"], "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 4, "item": {"@type": "VideoGame", "name": "Bereket", "url": "https://mceson.com/bereket-oyna.html", "image": "https://mceson.com/img/bereket.jpg", "description": "Beş ürün, tavuklar, köylü tezgâhı ve yardımcı robot", "genre": ["Çiftlik"], "inLanguage": "tr", "gamePlatform": ["Web tarayıcısı"], "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 5, "item": {"@type": "VideoGame", "name": "KÖK", "url": "https://mceson.com/kok-oyna.html", "image": "https://mceson.com/img/kok.jpg", "description": "Türk mitolojisi, dört bölge ve ölünce de sende kalan köz", "genre": ["Aksiyon", "roguelite"], "inLanguage": "tr", "gamePlatform": ["Web tarayıcısı"], "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 6, "item": {"@type": "VideoGame", "name": "Poyraz", "url": "https://mceson.com/poyraz-oyna.html", "image": "https://mceson.com/img/poyraz.jpg", "description": "Zeplinde dört kişilik tayfa, üç liman ve korsanlar", "genre": ["Macera", "ticaret"], "inLanguage": "tr", "gamePlatform": ["Web tarayıcısı"], "isAccessibleForFree": true}}]}]}</script>
 <meta name="theme-color" content="#121216">
 <style>
 /* Vitrindeki oyun adlarının yazı tipleri: yalnız kullanılan harfler (OFL, yazi/) */
@@ -270,6 +270,19 @@ button, input, select { font: inherit; color: inherit; }
 .bos p { margin-bottom: 14px; color: var(--ikincil); }
 
 .about { margin-top: 48px; color: var(--ikincil); }
+.about + .about { margin-top: 12px; }
+.about[open] + .about { margin-top: 32px; }
+#sayi { flex: none; white-space: nowrap; }
+.tablo { width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left; }
+.tablo th, .tablo td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--kenar); vertical-align: top; }
+.tablo th { color: var(--yazi); }
+@media (max-width: 760px) {
+  .tablo, .tablo tbody, .tablo tr, .tablo th, .tablo td { display: block; }
+  .tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tablo tr { padding: 14px 0; border-bottom: 1px solid var(--kenar); }
+  .tablo th, .tablo td { padding: 2px 0; border: 0; }
+  .tablo td::before { content: attr(data-ad) ": "; color: var(--yazi); }
+}
 .about h2, .about h3 { color: var(--yazi); }
 .about h2 { font-size: 1.2rem; }
 .about summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 10px 18px; border: 1px solid var(--kenar); border-radius: min(var(--kose), 12px); background: var(--yuzey); color: var(--yazi); list-style: none; cursor: pointer; }
@@ -391,16 +404,31 @@ kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px
     </aside>
     <div id="perde" class="perde"></div>
     <main id="icerik" class="icerik">
-      <div class="giris bolum"><h1>Tarayıcı oyunları</h1><p id="sayi" role="status"></p></div>
-      <p class="giris">Ücretsiz. İndirme ve üyelik yok.</p>
+      <div class="giris bolum"><h1>Ücretsiz 3D Türkçe tarayıcı oyunları</h1><p id="sayi" role="status"></p></div>
+      <p class="giris">İndirme ve üyelik yok. Bilgisayarda ve telefonda oynanır.</p>
       <noscript><p class="giris">Oyun listesi için JavaScript gerekir. Oyunların sayfalarına aşağıdaki bağlantılardan ulaşabilirsin.</p></noscript>
       <section>
         <div id="izgara" class="izgara"></div>
         <div id="bos" class="bos" hidden><p>Bu arama ve filtrelere uyan oyun yok.</p><button id="sifirla" class="btn" type="button">Tüm oyunları göster</button></div>
       </section>
       <details class="about">
+        <summary><h2>Oyunları karşılaştır</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="lead">Altı oyun da ücretsizdir ve telefonda dokunmatik düğmelerle de oynanır.</p>
+        <table class="tablo" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Oyun</th><th scope="col" role="columnheader">Tür</th><th scope="col" role="columnheader">Öne çıkan</th><th scope="col" role="columnheader">Bilgisayarda</th><th scope="col" role="columnheader">Oyuncu</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader"><a href="seker-diyari-oyna.html">Şeker Gezegeni</a></th><td role="cell" data-ad="Tür">Macera, açık dünya</td><td role="cell" data-ad="Öne çıkan">Küre biçiminde bir gezegen, altı jöle bölgesi, beş dost ve üç uydu</td><td role="cell" data-ad="Bilgisayarda">Klavye ve fare</td><td role="cell" data-ad="Oyuncu">1</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href="kafa-topu-oyna.html">3D Kafa Topu Pro</a></th><td role="cell" data-ad="Tür">Spor, futbol</td><td role="cell" data-ad="Öne çıkan">Bire bir maç, kariyer ve 20 kademeli ücretsiz sezon</td><td role="cell" data-ad="Bilgisayarda">Klavye</td><td role="cell" data-ad="Oyuncu">1 veya 2, aynı klavyede</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href="tek-nefes-oyna.html">Tek Nefes</a></th><td role="cell" data-ad="Tür">Aksiyon, keskin nişancı</td><td role="cell" data-ad="Öne çıkan">Dokuz görev, rüzgâr, botlarla arena ve silah mağazası</td><td role="cell" data-ad="Bilgisayarda">Klavye ve fare</td><td role="cell" data-ad="Oyuncu">1</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href="bereket-oyna.html">Bereket</a></th><td role="cell" data-ad="Tür">Çiftlik</td><td role="cell" data-ad="Öne çıkan">Beş ürün, tavuklar, köylü tezgâhı ve yardımcı robot</td><td role="cell" data-ad="Bilgisayarda">Klavye ve fare</td><td role="cell" data-ad="Oyuncu">1</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href="kok-oyna.html">KÖK</a></th><td role="cell" data-ad="Tür">Aksiyon, roguelite</td><td role="cell" data-ad="Öne çıkan">Türk mitolojisi, dört bölge ve ölünce de sende kalan köz</td><td role="cell" data-ad="Bilgisayarda">Klavye ve fare</td><td role="cell" data-ad="Oyuncu">1</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href="poyraz-oyna.html">Poyraz</a></th><td role="cell" data-ad="Tür">Macera, ticaret</td><td role="cell" data-ad="Öne çıkan">Zeplinde dört kişilik tayfa, üç liman ve korsanlar</td><td role="cell" data-ad="Bilgisayarda">Klavye ve fare</td><td role="cell" data-ad="Oyuncu">1</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="about">
       <summary><h2>Oyunlar hakkında</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <p class="lead">mceson, web sitesinden çıkmadan oynanan Türkçe oyunlar sunar. Program kurmazsın, hesap açmazsın; ilerlemen kendi tarayıcında saklanır. Altı oyun da telefonda çalışır, 3D Kafa Topu Pro aynı klavyede iki kişiyle oynanır.</p>
+      <p class="lead">mceson, doğrudan tarayıcıda oynanan altı ücretsiz 3D Türkçe oyun sunan bir oyun sitesidir. Program kurmazsın, hesap açmazsın; ilerlemen kendi tarayıcında saklanır. Altı oyun da telefonda çalışır, 3D Kafa Topu Pro aynı klavyede iki kişiyle oynanır.</p>
       <div class="about-list">
         <article>
           <h3><a href="tek-nefes-oyna.html">Tek Nefes</a></h3>
@@ -440,6 +468,16 @@ kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px
         </article>
       </div>
     </details>
+      <details class="about">
+        <summary><h2>Sıkça sorulan sorular</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="about-list">
+          <article><h3>Oynamak için indirme veya üyelik gerekiyor mu?</h3><p>Hayır. mceson’daki bütün oyunlar ücretsizdir. Program kurmadan ve hesap açmadan tarayıcıda oynarsın.</p></article>
+          <article><h3>İlerlemem nasıl kaydediliyor?</h3><p>İlerlemen, oynadığın cihazın tarayıcısında saklanır. Başka bir cihaza geçmez; tarayıcı verilerini silersen ilerlemen de silinir.</p></article>
+          <article><h3>Oyunlar telefonda oynanır mı?</h3><p>Evet. Altı oyun da telefonda dokunmatik düğmelerle oynanır.</p></article>
+          <article><h3>Aynı bilgisayarda iki kişi hangi oyunu oynayabilir?</h3><p><a href="kafa-topu-oyna.html">3D Kafa Topu Pro</a>’da iki kişi aynı klavyede karşılıklı maç yapabilir.</p></article>
+          <article><h3>Türk mitolojisi temalı bir oyun var mı?</h3><p>Evet. <a href="kok-oyna.html">KÖK</a>, Erlik Han ve Od Ana’nın yer aldığı bir 3D aksiyon oyunudur.</p></article>
+        </div>
+      </details>
       <footer class="foot">
         <section class="iletisim" id="iletisim" aria-label="İletişim">
           <div>
@@ -449,6 +487,7 @@ kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px
           <div class="iletisim-yol">
             <a href="mailto:mcesonsocial@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>mcesonsocial@gmail.com</a>
             <a href="https://www.instagram.com/mcesonsocial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>Instagram: @mcesonsocial</a>
+            <a href="https://www.youtube.com/@mcesongames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube: @mcesongames</a>
           </div>
         </section>
         <a href="gizlilik.html">Gizlilik</a>
@@ -490,6 +529,7 @@ kbd { padding: 2px 8px; border: 1px solid var(--kenar); border-bottom-width: 3px
         <div class="iletisim-yol">
           <a href="mailto:mcesonsocial@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>mcesonsocial@gmail.com</a>
           <a href="https://www.instagram.com/mcesonsocial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>Instagram: @mcesonsocial</a>
+          <a href="https://www.youtube.com/@mcesongames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube: @mcesongames</a>
         </div>
       </section>
     </div>
