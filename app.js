@@ -28,7 +28,7 @@ function playLink(game, props) {
 
 function smallLink(game) {
   const link = playLink(game, { className: 'mini' });
-  link.append(el('img', { src: game.cover, alt: '', width: 96, height: 54 }), el('span', { textContent: game.title }));
+  link.append(el('img', { src: `img/kart/${game.id}.webp`, alt: '', width: 800, height: 450, loading: 'lazy' }), el('span', { textContent: game.title }));
   return link;
 }
 

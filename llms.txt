@@ -1,0 +1,21 @@
+# mceson
+
+> mceson, doğrudan tarayıcıda oynanan ücretsiz 3D Türkçe oyunların sitesidir. İndirme ve üyelik yoktur. Oyunlar bilgisayarda ve telefonda çalışır; ilerleme oyuncunun kendi tarayıcısında saklanır.
+
+Her bağlantı oyunun rehber sayfasıdır: oyunun ne olduğu, nasıl oynandığı, tuşlar ve sıkça sorulan sorular orada yazar. Oyun da aynı sayfadan başlatılır.
+
+## Oyunlar
+
+- [Şeker Gezegeni](https://mceson.com/seker-diyari-oyna.html): Jöleyle kaplı yuvarlak bir gezegende jöle atınla koşarsın. Yediğin jöleyi kazana döküp altın kazanır, gelişir ve yeni bölgelere geçersin. Dostların sana atılma, süzülme ve uydulara uçma gücü verir. Tür: Macera, 3D, Açık Dünya. 1 kişilik.
+- [3D Kafa Topu Pro](https://mceson.com/kafa-topu-oyna.html): Bire bir 3D futbol oyunu. Kariyere Mahalle Kupası’nda Sokak Yıldızı’na karşı başlarsın. Hızlı maç, özel maç, antrenman ve aynı klavyede iki kişilik maç da var. Kazandığın altınla hızını, zıplamanı, kafanı ve şutunu geliştirirsin. Tür: Spor, 3D, Futbol, İki Kişilik. 1 kişilik ya da aynı klavyede 2 kişilik.
+- [Tek Nefes](https://mceson.com/tek-nefes-oyna.html): Piksel görünümlü bir 3D keskin nişancı oyunu. Sırayla açılan dokuz görevde rüzgârı, mesafeyi ve yürüyen hedefleri hesaplayıp tek atışta vurursun. Arenada dalga dalga gelen botlarla savaşır, topladığın puanlarla silah mağazasından yeni silahlar ve geliştirmeler alırsın. Tür: Aksiyon, 3D, Piksel Sanat, Keskin Nişancı. 1 kişilik.
+- [Bereket](https://mceson.com/bereket-oyna.html): Toprağı çapalar, eker, sular ve topladığın ürünü tezgâhına gelen köylülere satarsın. Turp, buğday, havuç, domates ve kabak yetiştirir, tavuk beslersin. Kazandıkça yeni tarlalar açar, tezgâhtar ve yardımcı robotla işi hızlandırırsın. Tür: Simülasyon, 3D, Çiftlik. 1 kişilik.
+- [KÖK](https://mceson.com/kok-oyna.html): Ilgaz’ın köyünün ateşi çalınmış ve yeraltına, Erlik Han’a götürülmüştür. Ateşi geri almak için ulu kayının köklerinden yukarı tırmanırsın. Yenilirsen Ocak’a dönersin; topladığın köz sende kalır ve bir sonraki tırmanışa daha güçlü başlarsın. Tür: Aksiyon, 3D, Roguelite, Mitoloji. 1 kişilik.
+- [Poyraz](https://mceson.com/poyraz-oyna.html): Dört tayfadan birini seçersin: dümende Sera, kazanda Demirhan, onarımda Talia, topun başında Orhan. Kalan üçünü bilgisayar yönetir. Üç liman arasında yük ve yolcu taşır, seviye atladıkça Uçuş, Savaş ve Ticaret dallarında yetenek açarsın. Tür: Macera, 3D, Zeplin, Ticaret. 1 kişilik.
+
+## Site
+
+- [Ana sayfa](https://mceson.com/): oyun listesi, karşılaştırma tablosu ve genel sorular
+- [Gizlilik](https://mceson.com/gizlilik.html): saklanan bilgiler ve kullanılan dış hizmetler
+
+İletişim: mcesonsocial@gmail.com, https://www.instagram.com/mcesonsocial/, https://www.youtube.com/@mcesongames

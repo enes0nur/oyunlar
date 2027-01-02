@@ -30,6 +30,8 @@ Tarayıcıda oynanan oyunların sitesi: https://mceson.com/
 4. Google için oyuna bir tanıtım sayfası yap: `tek-nefes-oyna.html` dosyasını `yeni-oyun-oyna.html` adıyla kopyala, yazıları değiştir. `games.json` kaydına `"page": "yeni-oyun-oyna.html"` ekle.
 5. Bu sayfanın adresini `sitemap.xml` dosyasına ekle, `index.html` sonundaki "Oyunları tanı" bölümüne kısa bir yazı koy. Oyunun kendi `index.html` dosyasında `canonical` bu sayfayı göstersin.
 
+6. Küçük kapağı `img/kart/yeni-oyun.webp` olarak koy (800x450). Sonra `node araclar/seo.mjs` çalıştır: ana sayfanın düz HTML kartlarını, tanıtım sayfalarının yapısal verisini ve `llms.txt` dosyasını üretir. Bir tanıtım sayfasının yazısı değişince `sitemap.xml` tarihini güncelleyip yine çalıştır.
+
 - Üstteki vitrin için `GAMES` kaydına `scenes` (geniş görseller, 1600x750 WebP) ve `theme` (renkler, köşe, hava) ekle; yoksa kapak ve koyu tema kullanılır. Oyunların kalma süresi `SLIDE_MS`. Aynı renkleri `style.css` başına da yaz.
 - `previewUrl`: kartın üstüne gelince oynayan sessiz MP4 (640x360, 4-5 saniye, `img/oynanis/`). Yoksa kapak kalır.
 - Paylaşılan bağlantı: `https://mceson.com/#oyun=yeni-oyun`
